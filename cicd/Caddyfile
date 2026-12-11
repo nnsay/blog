@@ -1,0 +1,19 @@
+{
+	# DNS-01 签发，不依赖 80 端口入站验证
+}
+
+blog.nnsay.cn {
+	root * /root/.nnsay/blog/site
+	encode zstd gzip
+	file_server
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+}
+
+nnsay.cn {
+	redir https://blog.nnsay.cn{uri} permanent
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+}

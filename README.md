@@ -1,12 +1,14 @@
-# Jimmy's Blog
+# 知识分享
 
 基于 [Hexo](https://hexo.io/) 8.1.2 的静态博客，包管理器为 [pnpm](https://pnpm.io/)。
 
 - **线上地址**：https://blog.nnsay.cn
-- **托管**：GitHub Pages（自定义域名通过 `source/CNAME` 声明）
+- **托管**：阿里云 ECS + Caddy（静态托管，根域 301 到 blog 子域）
+- **镜像**：`nnsay.github.io`（GitHub Pages 旧部署保留，不在 DNS 解析中）
 - **主题**：`concise`（git submodule）+ `themes/replacement/` 覆盖层
 
-> Cloudflare 只托管该域名的 **DNS**，必须是 **DNS only（灰色云）**。开橙色云代理会导致 GitHub Pages 的域名校验不通过、Let's Encrypt 证书签不出来。
+> 站点名必须与 ICP 备案一致（**知识分享**，见页脚 京ICP备2026087387号-1），不得改回含"博客"字样的名称。
+> 域名 DNS 在 Cloudflare，必须保持 **DNS only（灰色云）**：备案合规要求解析直接指向阿里云大陆 IP，接入商核查不通过会被注销备案。
 
 ## 命令
 
@@ -28,14 +30,17 @@ pnpm exec hexo new "english-kebab-slug"
 
 ## 部署
 
-push 到 `master` 即触发 `.github/workflows/deploy.yaml`：
+任务编排用 [just](https://github.com/casey/just)（根目录 `justfile`），服务器配置源文件在 `cicd/`：
 
-1. `pnpm install --frozen-lockfile`
-2. `pnpm run build`
-3. 上传 `public/` 为 Pages artifact
-4. `actions/deploy-pages` 发布到 GitHub Pages
+```bash
+just deploy        # 构建 + rsync 到 devops:/root/.nnsay/blog/site/ + 健康检查（别名 just d）
+just sync --dry-run  # 预览将同步的文件
+just status / just logs  # 服务器侧 Caddy 状态与日志
+```
 
-发版就是提交并 push 到 `master`，无需手工构建。
+证书经 Caddy 的 Cloudflare DNS provider 做 DNS-01 自动签发与续期，token 存服务器 `/root/.nnsay/caddy/env`。
+
+`nnsay.github.io` 镜像由 push 到 `master` 触发的 `.github/workflows/deploy.yaml` 继续构建，但主站解析不在其上。
 
 ## 目录结构
 
@@ -53,6 +58,8 @@ blog/
 │   ├── replacement/       # 模板覆盖层：footer.ejs / include.js
 │   └── images/            # 需复制进主题的图片
 ├── scaffolds/post.md      # hexo new 的模板
+├── justfile               # CI/CD 任务入口（just deploy / build / sync / status / logs）
+├── cicd/                  # 服务器配置源文件（Caddyfile、caddy.service）
 └── .github/workflows/deploy.yaml
 ```
 

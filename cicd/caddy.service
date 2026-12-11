@@ -1,0 +1,18 @@
+[Unit]
+Description=Caddy web server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=root
+ExecStart=/root/.local/bin/caddy run --environ --config /root/.nnsay/caddy/Caddyfile
+ExecReload=/root/.local/bin/caddy reload --config /root/.nnsay/caddy/Caddyfile --force
+EnvironmentFile=/root/.nnsay/caddy/env
+Environment=XDG_DATA_HOME=/root/.nnsay/caddy/data
+Environment=XDG_CONFIG_HOME=/root/.nnsay/caddy/config
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=1048576
+
+[Install]
+WantedBy=multi-user.target

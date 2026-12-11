@@ -1,0 +1,31 @@
+# 博客 CI/CD 任务入口（服务器配置源文件在 cicd/）
+set shell := ["bash", "-euo", "pipefail", "-c"]
+
+alias d := deploy
+alias s := status
+
+# 默认命令：列出所有任务
+@default:
+    @just --list
+
+# 完整发布：构建 → 同步 → 健康检查
+deploy:
+    just build
+    just sync
+    ssh devops "systemctl is-active --quiet caddy" && echo "✔ 部署完成: https://blog.nnsay.cn"
+
+# 本地构建 Hexo 产物
+build:
+    pnpm run build
+
+# 同步产物到服务器，可传 rsync 选项，如 --dry-run 预览变更
+sync mode="":
+    rsync -az --delete {{mode}} public/ devops:/root/.nnsay/blog/site/
+
+# Caddy 服务与站点状态速览
+status:
+    ssh devops 'systemctl is-active caddy; systemctl status caddy --no-pager -l | head -8; ls -l /root/.nnsay/blog/site/index.html'
+
+# 跟踪 Caddy 日志（Ctrl-C 退出）
+logs:
+    ssh devops 'journalctl -u caddy -f -n 50'

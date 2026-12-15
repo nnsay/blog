@@ -2,3 +2,50 @@
   <%- partial('_partial/article') %>
   <%- partial('_partial/post-nav') %>
 </div>
+<% if (theme.mermaid && theme.mermaid.enable && page.content.includes('class="mermaid"')) { %>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@<%= theme.mermaid.version %>/dist/mermaid.esm.min.mjs';
+
+  const blocks = [...document.querySelectorAll('pre.mermaid')];
+  if (blocks.length) {
+    const sources = blocks.map((block) => block.textContent.trim());
+
+    const render = () => {
+      const css = getComputedStyle(document.documentElement);
+      const token = (name) => css.getPropertyValue(name).trim();
+
+      blocks.forEach((block, i) => {
+        block.removeAttribute('data-processed');
+        block.textContent = sources[i];
+      });
+
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'base',
+        themeVariables: {
+          background: token('--ground'),
+          primaryColor: token('--paper-2'),
+          primaryTextColor: token('--ink'),
+          primaryBorderColor: token('--accent'),
+          lineColor: token('--muted'),
+          secondaryColor: token('--paper-2'),
+          secondaryTextColor: token('--ink'),
+          secondaryBorderColor: token('--rule'),
+          tertiaryColor: token('--ground'),
+          tertiaryTextColor: token('--ink'),
+          tertiaryBorderColor: token('--rule'),
+          noteBkgColor: token('--paper-2'),
+          noteTextColor: token('--ink'),
+          noteBorderColor: token('--rule'),
+          fontFamily: token('--font-ui')
+        }
+      });
+
+      mermaid.run({ nodes: blocks });
+    };
+
+    render();
+    document.addEventListener('nnsay:themechange', render);
+  }
+</script>
+<% } %>

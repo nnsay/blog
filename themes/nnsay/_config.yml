@@ -48,5 +48,5 @@ analytics:
 
 mermaid:
   enable: true
-  version: '11'
-  theme: dark
+  version: '11.17.2'
+  # diagrams follow the site theme tokens; no separate theme setting

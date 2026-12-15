@@ -6,8 +6,30 @@
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
     <%- partial('_partial/masthead') %>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside id="drawer" class="drawer" aria-hidden="true" aria-label="导航抽屉">
+      <div class="drawer-head">
+        <span class="drawer-title">目录</span>
+        <button class="tool" type="button" data-close-drawer aria-label="关闭导航">关闭</button>
+      </div>
+      <nav aria-label="主导航">
+        <ol class="drawer-nav">
+          <% theme.menu.forEach(function (item, i) { %>
+          <li><a href="<%- url_for(item.path) %>"><span class="nav-num"><%= String(i + 1).padStart(2, '0') %></span><%= item.label %></a></li>
+          <% }) %>
+        </ol>
+      </nav>
+      <%- partial('_partial/contents') %>
+    </aside>
     <main id="main" class="app">
-      <%- body %>
+      <div class="layout">
+        <aside id="contents" class="rail" aria-label="目录">
+          <%- partial('_partial/contents') %>
+        </aside>
+        <div class="content">
+          <%- body %>
+        </div>
+      </div>
     </main>
     <%- partial('_partial/footer') %>
     <script type="module" src="<%- url_for('/js/main.js') %>"></script>

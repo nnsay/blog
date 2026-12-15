@@ -1,0 +1,20 @@
+<nav class="contents" aria-label="目录">
+  <p class="contents-heading">领域</p>
+  <ol class="contents-list">
+    <% theme.domains.forEach(function (domain, i) {
+      var tag = site.tags.findOne({ name: domain.tag });
+      var count = tag ? tag.length : 0; %>
+    <li class="contents-item">
+      <a href="<%- url_for('/tags/' + domain.tag + '/') %>">
+        <span class="contents-num"><%= String(i + 1).padStart(2, '0') %></span>
+        <span class="contents-label"><%= domain.label %></span>
+        <span class="contents-count"><%= count %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ol>
+  <ul class="contents-links">
+    <li><a href="<%- url_for('/archives/') %>">归档</a></li>
+    <li><a href="<%- url_for('/tags/') %>">全部标签</a></li>
+  </ul>
+</nav>

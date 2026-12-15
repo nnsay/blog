@@ -1,4 +1,7 @@
-<button id="search-open" type="button" class="tool" hidden>搜索</button>
-<button id="lang-toggle" type="button" class="tool" hidden>EN</button>
-<button id="theme-toggle" type="button" class="tool" aria-pressed="false" aria-label="切换明暗主题">明暗</button>
-<a class="tool tools-rss" href="<%- url_for(theme.rss) %>">RSS</a>
+<button id="search-open" type="button" class="tool" aria-label="搜索" hidden><%- icon('search') %></button>
+<button id="lang-toggle" type="button" class="tool" aria-label="切换界面语言" hidden>EN</button>
+<button id="theme-toggle" type="button" class="tool" aria-pressed="false" aria-label="切换明暗主题">
+  <span class="icon-moon"><%- icon('moon') %></span>
+  <span class="icon-sun"><%- icon('sun') %></span>
+</button>
+<a class="tool" href="<%- url_for(theme.rss) %>" aria-label="RSS 订阅"><%- icon('rss') %></a>

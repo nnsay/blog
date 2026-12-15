@@ -1,0 +1,28 @@
+<% var list = locals.posts || page.posts.toArray();
+   var start = typeof locals.start === 'number' ? locals.start : 0;
+   var showExcerpt = locals.showExcerpt !== false; %>
+<ol class="article-list">
+  <% list.forEach(function (post, i) { %>
+  <li class="article-item">
+    <span class="article-item-num"><%= String(start + i + 1).padStart(2, '0') %></span>
+    <div class="article-item-body">
+      <h2 class="article-item-title">
+        <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+      </h2>
+      <% if (showExcerpt && post.excerpt) { %>
+      <p class="article-item-excerpt"><%= strip_html(post.excerpt).trim() %></p>
+      <% } %>
+      <div class="article-item-meta">
+        <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
+        <% if (post.tags && post.tags.length) { %>
+        <ul class="article-item-tags">
+          <% post.tags.forEach(function (tag) { %>
+          <li><a href="<%- url_for(tag.path) %>"><%= tag.name %></a></li>
+          <% }) %>
+        </ul>
+        <% } %>
+      </div>
+    </div>
+  </li>
+  <% }) %>
+</ol>

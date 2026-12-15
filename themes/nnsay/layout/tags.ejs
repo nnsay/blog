@@ -1,0 +1,16 @@
+<div data-page="tags">
+  <header class="page-head">
+    <h1 class="page-title">标签</h1>
+    <span class="page-count"><%= site.tags.length %> 个</span>
+  </header>
+  <ul class="tag-index">
+    <% site.tags.sort('name').forEach(function (tag) { %>
+    <li>
+      <a href="<%- url_for(tag.path) %>">
+        <span class="tag-index-name"><%= tag.name %></span>
+        <span class="tag-index-count"><%= tag.length %></span>
+      </a>
+    </li>
+    <% }) %>
+  </ul>
+</div>

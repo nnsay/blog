@@ -1,1 +1,12 @@
-<h1 data-page="home"><%= config.title %></h1>
+<% if (!page.posts) { %>
+<div class="page-fallback"><%- page.content %></div>
+<% } else { %>
+<div data-page="home">
+  <header class="page-head">
+    <h1 class="page-title">文章</h1>
+    <span class="page-count"><%= site.posts.length %> 篇</span>
+  </header>
+  <%- partial('_partial/article-list', { posts: page.posts.toArray(), start: page.base || 0 }) %>
+  <%- partial('_partial/pagination') %>
+</div>
+<% } %>

@@ -1,0 +1,31 @@
+<%
+  var isTag = typeof page.tag === 'string' && page.tag;
+  var isCategory = typeof page.category === 'string' && page.category;
+  var heading = isTag ? '标签：' + page.tag : (isCategory ? '分类：' + page.category : '归档');
+  var posts = page.posts.toArray();
+  var groups = [];
+  posts.forEach(function (post) {
+    var year = post.date.year();
+    var last = groups[groups.length - 1];
+    if (!last || last.year !== year) {
+      groups.push({ year: year, posts: [] });
+    }
+    groups[groups.length - 1].posts.push(post);
+  });
+%>
+<div data-page="archive">
+  <header class="page-head">
+    <h1 class="page-title"><%= heading %></h1>
+    <span class="page-count"><%= posts.length %> 篇</span>
+  </header>
+  <% if (isTag || isCategory) { %>
+  <%- partial('_partial/article-list', { posts: posts, start: 0, showExcerpt: false }) %>
+  <% } else { %>
+  <% groups.forEach(function (group) { %>
+  <section class="archive-group">
+    <h2 class="archive-year"><%= group.year %></h2>
+    <%- partial('_partial/article-list', { posts: group.posts, start: 0, showExcerpt: false }) %>
+  </section>
+  <% }) %>
+  <% } %>
+</div>

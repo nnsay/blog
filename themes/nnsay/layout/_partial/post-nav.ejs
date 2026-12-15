@@ -1,14 +1,14 @@
 <% if (page.prev || page.next) { %>
-<nav class="post-nav" aria-label="文章导航">
+<nav class="post-nav" aria-label="<%= __('a11y.post_nav') %>" data-i18n-aria-label="a11y.post_nav">
   <% if (page.prev) { %>
   <a class="article-prev" href="<%- url_for(page.prev.path) %>">
-    <span class="post-nav-label">← 上一篇</span>
+    <span class="post-nav-label" data-i18n="post.prev"><%= __('post.prev') %></span>
     <strong class="post-nav-title"><%= page.prev.title %></strong>
   </a>
   <% } %>
   <% if (page.next) { %>
   <a class="article-next" href="<%- url_for(page.next.path) %>">
-    <span class="post-nav-label">下一篇 →</span>
+    <span class="post-nav-label" data-i18n="post.next"><%= __('post.next') %></span>
     <strong class="post-nav-title"><%= page.next.title %></strong>
   </a>
   <% } %>

@@ -1,0 +1,77 @@
+nav:
+  home: 文章
+  domains: 领域
+  archives: 归档
+  projects: 作品
+  about: 关于
+
+a11y:
+  skip: 跳到正文
+  main_nav: 主导航
+  drawer: 导航抽屉
+  open_nav: 打开导航
+  close_nav: 关闭导航
+  close: 关闭
+  contents: 目录
+  toc: 目录
+  pagination: 分页导航
+  post_nav: 文章导航
+  search: 搜索
+  lang: 切换界面语言
+  theme: 切换明暗主题
+  rss: RSS 订阅
+
+contents:
+  toc: 目录
+  domains: 领域
+  archives: 归档
+  all_tags: 全部标签
+
+index:
+  title: 文章
+
+unit:
+  posts: 篇
+  tags: 个
+
+archive:
+  title: 归档
+  tag: "标签："
+  category: "分类："
+
+tags:
+  title: 标签
+
+post:
+  index: 第 %s 篇 / 共 %s 篇
+  reading_time: 约 %s 分钟
+  published: 发布于
+  updated: 更新于
+  prev: ← 上一篇
+  next: 下一篇 →
+  toc: 目录
+  comments: 评论
+  notes: 笔记
+
+list:
+  read_more: 阅读全文
+
+search:
+  open: 搜索
+  placeholder: 搜索文章…
+  empty: 没有匹配结果
+  error: 搜索不可用
+
+theme:
+  toggle: 切换明暗主题
+  light: 浅色
+  dark: 深色
+
+lang:
+  toggle: 切换界面语言
+
+footer:
+  nav: 导航
+  domains: 领域
+  subscribe: 订阅
+  license: 版权

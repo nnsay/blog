@@ -17,9 +17,9 @@
 %>
 <article class="article">
   <div class="running-head">
-    <span class="running-domain"><%= domain || '笔记' %></span>
+    <span class="running-domain"><%= domain || __('post.notes') %></span>
     <% if (number > 0) { %>
-    <span class="running-index">第 <%= number %> 篇 / 共 <%= total %> 篇</span>
+    <span class="running-index" data-i18n="post.index" data-i18n-args='[<%= number %>, <%= total %>]'><%= __('post.index', number, total) %></span>
     <% } %>
   </div>
 
@@ -28,7 +28,7 @@
     <div class="article-byline">
       <span><%= theme.author.name %></span>
       <time datetime="<%= date_xml(page.date) %>"><%= published %></time>
-      <span>约 <%= minutes %> 分钟</span>
+      <span data-i18n="post.reading_time" data-i18n-args='[<%= minutes %>]'><%= __('post.reading_time', minutes) %></span>
     </div>
   </header>
 
@@ -37,9 +37,9 @@
   </div>
 
   <footer class="article-colophon">
-    <span>发布于 <time datetime="<%= date_xml(page.date) %>"><%= published %></time></span>
+    <span><span data-i18n="post.published"><%= __('post.published') %></span> <time datetime="<%= date_xml(page.date) %>"><%= published %></time></span>
     <% if (updated !== published) { %>
-    <span>更新于 <time datetime="<%= date_xml(page.updated) %>"><%= updated %></time></span>
+    <span><span data-i18n="post.updated"><%= __('post.updated') %></span> <time datetime="<%= date_xml(page.updated) %>"><%= updated %></time></span>
     <% } %>
   </footer>
 </article>

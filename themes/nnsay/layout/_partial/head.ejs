@@ -19,5 +19,10 @@
     if (stored === 'dark' || stored === 'light') {
       document.documentElement.dataset.theme = stored;
     }
+    var lang = localStorage.getItem('nnsay:lang');
+    if ((lang === 'en' || lang === 'zh-CN') && lang !== document.documentElement.lang) {
+      document.documentElement.dataset.i18nPending = '1';
+    }
   } catch (e) {}
 </script>
+<script src="<%- url_for('/js/i18n-data.js') %>"></script>

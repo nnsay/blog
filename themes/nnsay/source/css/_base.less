@@ -41,3 +41,7 @@ a {
     outline-offset: 2px;
   }
 }
+
+html[data-i18n-pending]:not([data-i18n-ready]) [data-i18n] {
+  visibility: hidden;
+}

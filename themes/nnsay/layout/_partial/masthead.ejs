@@ -1,12 +1,12 @@
 <header class="masthead">
   <div class="masthead-inner">
     <a class="site-title" href="<%- url_for('/') %>"><%= config.title %></a>
-    <nav class="nav" aria-label="主导航">
+    <nav class="nav" aria-label="<%= __('a11y.main_nav') %>" data-i18n-aria-label="a11y.main_nav">
       <ol class="nav-list">
         <% theme.menu.forEach(function (item, i) { %>
         <li>
           <a href="<%- url_for(item.path) %>">
-            <span class="nav-num"><%= String(i + 1).padStart(2, '0') %></span><span class="nav-label"><%= item.label %></span>
+            <span class="nav-num"><%= String(i + 1).padStart(2, '0') %></span><span class="nav-label" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></span>
           </a>
         </li>
         <% }) %>
@@ -15,7 +15,7 @@
     <div class="tools">
       <%- partial('_partial/tools') %>
     </div>
-    <button id="nav-toggle" class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="打开导航">
+    <button id="nav-toggle" class="tool nav-toggle" type="button" aria-expanded="false" aria-controls="drawer" aria-label="<%= __('a11y.open_nav') %>" data-i18n-aria-label="a11y.open_nav">
       <%- icon('menu') %>
     </button>
   </div>

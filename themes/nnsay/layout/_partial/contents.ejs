@@ -1,13 +1,13 @@
 <% if (locals.showToc && is_post()) { %>
-<nav class="contents" aria-label="目录">
-  <p class="contents-heading">目录</p>
+<nav class="contents" aria-label="<%= __('a11y.toc') %>" data-i18n-aria-label="a11y.toc">
+  <p class="contents-heading" data-i18n="contents.toc"><%= __('contents.toc') %></p>
   <div id="toc">
     <%- toc(page.content, { list_number: false }) %>
   </div>
 </nav>
 <% } else { %>
-<nav class="contents" aria-label="目录">
-  <p class="contents-heading">领域</p>
+<nav class="contents" aria-label="<%= __('a11y.contents') %>" data-i18n-aria-label="a11y.contents">
+  <p class="contents-heading" data-i18n="contents.domains"><%= __('contents.domains') %></p>
   <ol class="contents-list">
     <% theme.domains.forEach(function (domain, i) {
       var tag = site.tags.findOne({ name: domain.tag });
@@ -22,8 +22,8 @@
     <% }) %>
   </ol>
   <ul class="contents-links">
-    <li><a href="<%- url_for('/archives/') %>">归档</a></li>
-    <li><a href="<%- url_for('/tags/') %>">全部标签</a></li>
+    <li><a href="<%- url_for('/archives/') %>" data-i18n="contents.archives"><%= __('contents.archives') %></a></li>
+    <li><a href="<%- url_for('/tags/') %>" data-i18n="contents.all_tags"><%= __('contents.all_tags') %></a></li>
   </ul>
 </nav>
 <% } %>

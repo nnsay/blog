@@ -1,7 +1,7 @@
 <div data-page="tags">
   <header class="page-head">
-    <h1 class="page-title">标签</h1>
-    <span class="page-count"><%= site.tags.length %> 个</span>
+    <h1 class="page-title" data-i18n="tags.title"><%= __('tags.title') %></h1>
+    <span class="page-count"><%= site.tags.length %> <span data-i18n="unit.tags"><%= __('unit.tags') %></span></span>
   </header>
   <ul class="tag-index">
     <% site.tags.sort('name').forEach(function (tag) { %>

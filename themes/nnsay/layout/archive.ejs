@@ -1,7 +1,8 @@
 <%
   var isTag = typeof page.tag === 'string' && page.tag;
   var isCategory = typeof page.category === 'string' && page.category;
-  var heading = isTag ? '标签：' + page.tag : (isCategory ? '分类：' + page.category : '归档');
+  var headingKey = isTag ? 'archive.tag' : (isCategory ? 'archive.category' : 'archive.title');
+  var headingValue = isTag ? page.tag : (isCategory ? page.category : '');
   var posts = page.posts.toArray();
   var groups = [];
   posts.forEach(function (post) {
@@ -15,8 +16,8 @@
 %>
 <div data-page="archive">
   <header class="page-head">
-    <h1 class="page-title"><%= heading %></h1>
-    <span class="page-count"><%= posts.length %> 篇</span>
+    <h1 class="page-title"><span data-i18n="<%= headingKey %>"><%= __(headingKey) %></span><%= headingValue %></h1>
+    <span class="page-count"><%= posts.length %> <span data-i18n="unit.posts"><%= __('unit.posts') %></span></span>
   </header>
   <% if (isTag || isCategory) { %>
   <%- partial('_partial/article-list', { posts: posts, start: 0, showExcerpt: false }) %>

@@ -1,0 +1,77 @@
+nav:
+  home: Articles
+  domains: Domains
+  archives: Archives
+  projects: Projects
+  about: About
+
+a11y:
+  skip: Skip to content
+  main_nav: Main navigation
+  drawer: Navigation drawer
+  open_nav: Open navigation
+  close_nav: Close navigation
+  close: Close
+  contents: Contents
+  toc: Contents
+  pagination: Pagination
+  post_nav: Post navigation
+  search: Search
+  lang: Switch language
+  theme: Toggle color theme
+  rss: RSS feed
+
+contents:
+  toc: Contents
+  domains: Domains
+  archives: Archives
+  all_tags: All tags
+
+index:
+  title: Articles
+
+unit:
+  posts: posts
+  tags: tags
+
+archive:
+  title: Archives
+  tag: "Tag: "
+  category: "Category: "
+
+tags:
+  title: Tags
+
+post:
+  index: No. %s of %s
+  reading_time: "%s min read"
+  published: Published
+  updated: Updated
+  prev: "← Previous"
+  next: "Next →"
+  toc: Contents
+  comments: Comments
+  notes: Notes
+
+list:
+  read_more: Read more
+
+search:
+  open: Search
+  placeholder: Search posts…
+  empty: No matches
+  error: Search unavailable
+
+theme:
+  toggle: Toggle color theme
+  light: Light
+  dark: Dark
+
+lang:
+  toggle: Switch language
+
+footer:
+  nav: Navigation
+  domains: Domains
+  subscribe: Subscribe
+  license: License

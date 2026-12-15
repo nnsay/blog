@@ -1,15 +1,15 @@
 <footer class="footer">
   <div class="footer-inner">
     <div class="footer-col">
-      <h2 class="footer-heading">导航</h2>
+      <h2 class="footer-heading" data-i18n="footer.nav"><%= __('footer.nav') %></h2>
       <ol class="footer-list">
         <% theme.menu.forEach(function (item, i) { %>
-        <li><a href="<%- url_for(item.path) %>"><%= item.label %></a></li>
+        <li><a href="<%- url_for(item.path) %>" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></a></li>
         <% }) %>
       </ol>
     </div>
     <div class="footer-col">
-      <h2 class="footer-heading">领域</h2>
+      <h2 class="footer-heading" data-i18n="footer.domains"><%= __('footer.domains') %></h2>
       <ol class="footer-list">
         <% theme.domains.forEach(function (domain) { %>
         <li><a href="<%- url_for('/tags/' + domain.tag + '/') %>"><%= domain.label %></a></li>
@@ -17,7 +17,7 @@
       </ol>
     </div>
     <div class="footer-col">
-      <h2 class="footer-heading">订阅</h2>
+      <h2 class="footer-heading" data-i18n="footer.subscribe"><%= __('footer.subscribe') %></h2>
       <p class="footer-note"><a href="<%- url_for(theme.rss) %>">RSS / Atom</a></p>
     </div>
   </div>

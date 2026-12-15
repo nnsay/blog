@@ -1,5 +1,5 @@
 <% if (page.total > 1) { %>
-<nav class="pagination" aria-label="分页导航">
+<nav class="pagination" aria-label="<%= __('a11y.pagination') %>" data-i18n-aria-label="a11y.pagination">
   <%- paginator({ prev_text: '←', next_text: '→', end_size: 1, mid_size: 2 }) %>
 </nav>
 <% } %>

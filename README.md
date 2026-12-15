@@ -5,7 +5,7 @@
 - **线上地址**：https://blog.nnsay.cn
 - **托管**：阿里云 ECS + Caddy（静态托管，根域 301 到 blog 子域）
 - **镜像**：`nnsay.github.io`（GitHub Pages 旧部署保留，不在 DNS 解析中）
-- **主题**：`concise`（git submodule）+ `themes/replacement/` 覆盖层
+- **主题**：`nnsay`（本仓库自建，无第三方 submodule）
 
 > 站点名必须与 ICP 备案一致（**知识分享**，见页脚 京ICP备2026087387号-1），不得改回含"博客"字样的名称。
 > 域名 DNS 在 Cloudflare，必须保持 **DNS only（灰色云）**：备案合规要求解析直接指向阿里云大陆 IP，接入商核查不通过会被注销备案。
@@ -14,11 +14,9 @@
 
 | 命令 | 作用 |
 |---|---|
-| `pnpm start` | 本地预览：构建 + 启动 `hexo server`（默认 http://localhost:4000） |
-| `pnpm build` | `pnpm run me` → 删除 `public/` → `hexo generate` |
+| `pnpm start` | 本地预览：生成静态页 + 启动 `hexo server`（默认 http://localhost:4000） |
+| `pnpm build` | `hexo generate`，输出到 `public/` |
 | `pnpm clean` | 清理 Hexo 缓存与 `public/` |
-| `pnpm me` | 同步主题覆盖：执行 `lnconfig`，再把 `themes/images/*` 复制进主题 |
-| `pnpm lnconfig` | 把 `themes/replacement/` 的 `footer.ejs`、`include.js` 复制进主题 |
 
 新建文章用项目本地的 Hexo，避免全局 CLI 与项目版本不一致：
 
@@ -51,76 +49,42 @@ blog/
 │   ├── _posts/            # 文章（.md 与同名资源文件夹）
 │   ├── about/             # 关于页
 │   ├── tags/              # 标签页
+│   ├── images/            # 头像与 favicon
 │   └── CNAME              # blog.nnsay.cn
-├── _config.concise.yml    # 主题配置（Hexo 官方覆盖机制，优先级最高）
 ├── themes/
-│   ├── concise/           # 主题本体（submodule，勿直接改）
-│   ├── replacement/       # 模板覆盖层：footer.ejs / include.js
-│   └── images/            # 需复制进主题的图片
+│   └── nnsay/             # 自建主题（EJS + LESS，无构建步骤）
 ├── scaffolds/post.md      # hexo new 的模板
 ├── justfile               # CI/CD 任务入口（just deploy / build / sync / status / logs）
 ├── cicd/                  # 服务器配置源文件（Caddyfile、caddy.service）
 └── .github/workflows/deploy.yaml
 ```
 
-## 主题定制
+## 主题
 
-主题采用**覆盖式定制**，`themes/concise` 是 submodule，不要直接改它。两类定制走不同机制：
+`themes/nnsay` 是本仓库自建主题，EJS 模板 + LESS 样式，由 Hexo 直接渲染，无构建步骤、无 submodule、无覆盖层。
 
-**1. 主题配置 → `_config.concise.yml`（Hexo 官方机制）**
+- **配置**：`themes/nnsay/_config.yml`（菜单、领域、作者、评论、搜索、Mermaid、百度统计）
+- **模板**：`themes/nnsay/layout/`，入口 `layout.ejs`；文章 `post.ejs`，独立页 `page.ejs`
+- **语言**：`themes/nnsay/languages/{zh-CN,en}.yml`；界面文案双语，文章正文不翻译
+- **样式**：`themes/nnsay/source/css/`，`_tokens.less` 是明暗两套色板，`style.less` 汇总导入
+- **脚本**：`themes/nnsay/source/js/`，原生 ES module，`main.js` 是聚合入口
+- **Hexo 扩展**：`themes/nnsay/scripts/`（提示块、搜索数据、gitalk id、md5）
 
-配置文件放在仓库根目录 `_config.concise.yml`，Hexo 会自动读取并 `deepMerge` 进主题配置，**优先级高于主题目录内的 `_config.yml`**。无需任何同步脚本，`themes/concise/_config.yml` 已不再使用。
-
-主题菜单、`excerpt_link`、搜索、sitemap、百度统计等配置都在这里。
-
-**2. 模板与静态资源 → `themes/replacement/` + `pnpm run me`**
-
-`footer.ejs`、`include.js` 是主题模板源码，Hexo 没有覆盖机制，只能复制：
-
-- 改 `themes/replacement/` 下的 `footer.ejs` / `include.js`，然后 `pnpm run me` 同步到主题
-- `themes/images/*` 由 `pnpm me` 复制到 `themes/concise/source/images/`（该路径被根 `.gitignore` 忽略）
-- `pnpm build` / `pnpm start` 内部都会调用 `me`，正常构建流程无需手动执行
+改主题后本地跑 `pnpm clean && pnpm start`。文章 HTML 会被 Hexo 缓存在 `db.json`，改 `scripts/` 下的逻辑时必须 clean，否则看到的是旧渲染结果。
 
 ## 功能
 
-- **图表**：`mermaid` 代码块（`_config.yml` 中已开启，主题为 dark）
-- **提示块**：`marked-alert` 语法，`> [!NOTE]`
-- **搜索**：`hexo-generator-search` 生成 `search.xml`
-- **RSS**：`hexo-generator-feed` 生成 `atom.xml`
-- **站点地图**：`hexo-generator-sitemap` 生成 `sitemap.xml`
-- **评论**：主题 `git_commit` 配置，基于 GitHub OAuth
+- 响应式：1200px 以上三栏（目录 / 正文 / 边注），960px 以下单栏 + 抽屉导航
+- 明暗主题与中英文界面切换，选择存 `localStorage`
+- 本地搜索：首次打开时拉取 `search.xml`，标题 > 标签 > 正文排序
+- **图表**：mermaid 11，按需从 jsDelivr 加载，跟随站点色板
+- **提示块**：GFM `> [!NOTE]` 语法，宽屏渲染为右侧边注
+- **评论**：gitalk（GitHub Issues），资源内置，评论 id 按文章路径 md5
+- **RSS**：`atom.xml`；**站点地图**：`sitemap.xml`
+- 百度统计：配置 `analytics.baidu` 后注入
 
 ## 目录约定
 
 - `public/`、`node_modules/`、`db.json` 已在 `.gitignore` 中，不要提交
 - `source/` 下的 `about/`、`tags/` 是页面而非文章，注意与 `_posts/` 区分
 - 文章文件名一旦修改，文章 URL 随之改变，会破坏既有外链
-
-## 附：主题 submodule 接入记录
-
-> 以下为最初接入主题时的手工步骤，其中脚本名与路径已被后续重构取代（`npm run cp` → `pnpm run me`/`lnconfig`，`themes/_config.yml` → `themes/replacement/_config.yml`），仅作历史记录保留。
-
-```
-# 添加适合的主题
-git submodule add https://github.com/sanonz/hexo-theme-concise.git ./themes/concise
-
-# 配置主题的分支(版本)
-git config -f .gitmodules submodule.themes/concise.branch master
-
-# 配置git pull自动拉取子模块
-git config submodule.recurse true
-
-# 忽略子模块变更
-git config -f .gitmodules submodule."themes/concise".ignore dirty 
-```
-
-除此之外, 需要把配置安装到主题中, 主题配置放在themes目录根目录, 然后copy到主题中, 所以修改package script如下:
-```
-"scripts": {
-    "build": "npm run cp && hexo generate",
-    "clean": "hexo clean",
-    "deploy": "npm run cp && hexo deploy",
-    "server": "npm run cp && hexo server",
-    "cp": "cp themes/_config.yml themes/concise/ && cp images/* themes/concise/source/images"
-  },
-```

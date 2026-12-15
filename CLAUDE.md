@@ -74,14 +74,16 @@ Book 1      Tools 1
   > [!NOTE]
   > 说明内容
   ```
-- **图表**：`mermaid` 代码块可用，主题已设为 dark
+- `NOTE` / `TIP` 在 ≥1200px 宽屏渲染为右侧边注，窄屏回落为正文内提示块
+- **图表**：`mermaid` 代码块可用，配色跟随明暗主题
 
 ## 改动主题
 
-`themes/concise` 是 submodule，**不要直接改**。定制分两类：
+主题在 `themes/nnsay`，全部源码随仓库维护，直接修改即可：
 
-- **主题配置** → 改根目录 `_config.concise.yml`（Hexo 官方覆盖机制，自动生效，无需同步）
-- **模板/脚本** → 改 `themes/replacement/` 下的 `footer.ejs`、`include.js`，然后 `pnpm run me` 同步
+- **主题配置** → `themes/nnsay/_config.yml`（菜单、领域、作者、评论、搜索、统计）
+- **模板** → `themes/nnsay/layout/`；**样式** → `themes/nnsay/source/css/`；**前端脚本** → `themes/nnsay/source/js/`
+- **Hexo 扩展脚本** → `themes/nnsay/scripts/`，新增或修改后需 `pnpm clean` 并重启 `hexo server`
 
 ## 提交
 

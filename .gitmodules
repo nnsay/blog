@@ -1,5 +1,0 @@
-[submodule "concise"]
-	path = themes/concise
-	url = https://github.com/sanonz/hexo-theme-concise.git
-	branch = master
-  dirty = true

@@ -31,18 +31,18 @@ web
 - **标签体系**：刻意收敛，复用现有标签。现有约 25 个，高频为 `DevOps` 45 / `研究` 37 / `Tips` 34 / `Code` 26
 - **本地预览**：`pnpm start` → http://localhost:4000
 - **发布**：push 到 `master` → GitHub Actions 构建 → GitHub Pages
-- **评论**：主题 `git_commit` 配置，基于 GitHub OAuth，**仅文章页开启**，about / tags / projects 等页面均关闭
+- **评论**：主题 `comments.gitalk` 配置，基于 GitHub Issues，**仅文章页开启**，about / tags / projects 等页面均关闭
 - **页面资产**：非文章页面的图片/视频放 `source/<page>/index/`，按绝对路径引用
 
 ## Capabilities and Constraints
 
-**技术栈**：Hexo 8.1.2 静态生成 + pnpm；主题 `concise`（git submodule）+ `themes/replacement/` 覆盖层。
+**技术栈**：Hexo 8.1.2 静态生成 + pnpm；自建主题 `themes/nnsay`（EJS + Less，无 submodule、无构建步骤）。
 
 **约束**：
 
 - 静态站点，无后端运行时。任何功能必须能静态生成。
-- 主题定制分两路：配置改根目录 `_config.concise.yml`（Hexo 官方覆盖，优先级最高）；模板/脚本改 `themes/replacement/` 后 `pnpm run me` 同步。**不直接改 submodule**。
-- 主题为 Less + CSS 自定义属性，已支持 `prefers-color-scheme: dark`；页面内联 `<style>` / `<script>` 可用（marked 透传），且能用主题的 CSS 变量（`--color-border`、`--color-muted`、`--color-primary`、`--color-hover`、`--color-bg`）。
+- 主题配置写 `themes/nnsay/_config.yml`，模板/样式/脚本直接改 `themes/nnsay/`，无覆盖层与同步脚本。
+- 主题为 Less + CSS 自定义属性，明暗两套 token 定义在 `_tokens.less`；旧的 `--color-*` 别名仍可用（`--color-border`、`--color-muted`、`--color-primary`、`--color-hover`、`--color-bg`）。
 - 图片需自行压缩后入库（工作流无图片处理步骤）；视频需预压缩，无转码服务。
 - 写作规则不使用 `categories`（统一由 tags 承担）、不使用 `description`（统一用 `excerpt`）。
 

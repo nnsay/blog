@@ -1,0 +1,30 @@
+<%
+  var gitalk = theme.comments && theme.comments.provider === 'gitalk' && theme.comments.gitalk;
+  var labels = page.tags ? page.tags.toArray().map(function (tag) { return tag.name; }) : [];
+  var enabled = gitalk && gitalk.client_id && gitalk.repo && page.comments !== false;
+%>
+<% if (enabled) { %>
+<section class="comments" aria-label="<%= __('post.comments') %>" data-i18n-aria-label="post.comments">
+  <h2 class="comments-heading" data-i18n="post.comments"><%= __('post.comments') %></h2>
+  <div id="comments"></div>
+  <script src="<%- url_for('/js/vendor/gitalk.min.js') %>"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof Gitalk === 'undefined') return;
+      new Gitalk({
+        clientID: <%- JSON.stringify(gitalk.client_id) %>,
+        clientSecret: <%- JSON.stringify(gitalk.client_secret) %>,
+        repo: <%- JSON.stringify(gitalk.repo) %>,
+        owner: <%- JSON.stringify(gitalk.owner) %>,
+        admin: <%- JSON.stringify(gitalk.admin || []) %>,
+        id: <%- JSON.stringify(md5(page.path.replace(/\/+$/, ''))) %>,
+        perPage: <%- Number(gitalk.per_page) || 10 %>,
+        distractionFreeMode: true,
+        title: <%- JSON.stringify(page.title) %>,
+        body: <%- JSON.stringify(page.permalink) %>,
+        labels: <%- JSON.stringify(labels) %>
+      }).render('comments');
+    });
+  </script>
+</section>
+<% } %>

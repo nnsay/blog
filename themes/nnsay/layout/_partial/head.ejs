@@ -6,6 +6,9 @@
 <% } else if (config.description) { %>
 <meta name="description" content="<%= config.description %>">
 <% } %>
+<% if (is_post() && page.comments !== false && theme.comments && theme.comments.provider === 'gitalk' && theme.comments.gitalk && theme.comments.gitalk.client_id) { %>
+<%- css('css/vendor/gitalk') %>
+<% } %>
 <%- css('css/style') %>
 <% if (theme.favicon) { %>
 <link rel="icon" href="<%- url_for(theme.favicon) %>">

@@ -1,6 +1,7 @@
 <div data-page="post">
   <%- partial('_partial/article') %>
   <%- partial('_partial/post-nav') %>
+  <%- partial('_partial/comments') %>
 </div>
 <% if (theme.mermaid && theme.mermaid.enable && page.content.includes('class="mermaid"')) { %>
 <script type="module">

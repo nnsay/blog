@@ -1,0 +1,53 @@
+:root {
+  --ground: #faf8f3;
+  --ink: #1d1c19;
+  --ink-soft: #3a372f;
+  --muted: #7c766a;
+  --accent: #0f6b5c;
+  --rule: #ded8cb;
+  --paper-2: #f3efe6;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-ui: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Legacy aliases for inline styles in source/about and source/projects */
+  --color-bg: var(--ground);
+  --color-border: var(--rule);
+  --color-hover: var(--paper-2);
+  --color-primary: var(--ink);
+  --color-secondary: var(--ink-soft);
+  --color-link: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --ground: #17181b;
+    --ink: #e9e5da;
+    --ink-soft: #c9c4b8;
+    --muted: #989286;
+    --accent: #57b8a6;
+    --rule: #2c2e33;
+    --paper-2: #1e2024;
+  }
+}
+
+[data-theme="dark"] {
+  --ground: #17181b;
+  --ink: #e9e5da;
+  --ink-soft: #c9c4b8;
+  --muted: #989286;
+  --accent: #57b8a6;
+  --rule: #2c2e33;
+  --paper-2: #1e2024;
+}
+
+[data-theme="light"] {
+  --ground: #faf8f3;
+  --ink: #1d1c19;
+  --ink-soft: #3a372f;
+  --muted: #7c766a;
+  --accent: #0f6b5c;
+  --rule: #ded8cb;
+  --paper-2: #f3efe6;
+}

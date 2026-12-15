@@ -1,0 +1,52 @@
+# nnsay theme — single config source
+menu:
+  - { key: home, label: 文章, path: / }
+  - { key: domains, label: 领域, path: /tags/ }
+  - { key: archives, label: 归档, path: /archives/ }
+  - { key: projects, label: 作品, path: /projects/ }
+  - { key: about, label: 关于, path: /about/ }
+
+domains:
+  - { tag: DevOps, label: DevOps }
+  - { tag: CloudNative, label: 云原生 }
+  - { tag: AI, label: AI }
+  - { tag: 研究, label: 研究 }
+
+author:
+  name: Jimmy Wang
+  role: DevOps Engineer
+  location: Beijing, China
+  avatar: /images/avatar.jpg
+
+favicon: /images/favicon.ico
+
+links:
+  - { icon: github, url: 'https://github.com/nnsay' }
+  - { icon: mail, url: 'mailto:jimmy.w@aliyun.com' }
+
+rss: /atom.xml
+
+footer:
+  icp: 京ICP备2026087387号-1
+  icp_url: https://beian.miit.gov.cn/
+
+comments:
+  provider: gitalk
+  gitalk:
+    client_id: ''
+    client_secret: ''
+    repo: ''
+    owner: ''
+    admin: []
+    per_page: 10
+
+search:
+  enable: false
+
+analytics:
+  baidu: ''
+
+mermaid:
+  enable: true
+  version: '11'
+  theme: dark

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>技术手册 · 知识分享</title>
+<!-- direction sketch: field manual -->
+<style>
+  :root{
+    --paper:#faf8f3; --ink:#1d1c19; --accent:#0f6b5c; --rule:#ded8cb;
+    --muted:#7c766a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Source Han Serif SC","Noto Serif SC","Songti SC",Georgia,serif;
+    padding:0 48px;overflow:hidden;
+  }
+  .masthead{padding-top:34px}
+  .topline{
+    display:flex;justify-content:space-between;align-items:baseline;
+    font:10px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.24em;color:var(--muted);text-transform:uppercase;
+  }
+  .masthead h1{
+    font-size:44px;font-weight:600;letter-spacing:.1em;margin:14px 0 16px;
+  }
+  .nav{
+    display:flex;gap:30px;font:12px/1 "PingFang SC","Hiragino Sans GB",sans-serif;
+    letter-spacing:.06em;color:var(--muted);padding-bottom:14px;
+  }
+  .nav b{color:var(--ink);font-weight:600}
+  .nav span::before{
+    content:attr(data-no);font:9px ui-monospace,monospace;color:var(--accent);
+    letter-spacing:.1em;margin-right:7px;vertical-align:2px;
+  }
+  .rule{border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);height:5px}
+  .body{
+    display:grid;grid-template-columns:190px minmax(0,640px) 200px;
+    gap:0 48px;padding-top:34px;justify-content:center;
+  }
+  .toc h2,.notes h2{
+    font:10px/1 ui-monospace,monospace;letter-spacing:.22em;color:var(--muted);
+    padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:14px;
+  }
+  .toc ol{list-style:none}
+  .toc li{
+    display:flex;justify-content:space-between;gap:8px;
+    font:13px/1.5 "PingFang SC","Hiragino Sans GB",sans-serif;
+    padding:8px 0;border-bottom:1px dotted var(--rule);
+  }
+  .toc li b{font:10px ui-monospace,monospace;color:var(--accent);letter-spacing:.08em}
+  .toc li.on{font-weight:600}
+  .toc .issue{
+    margin-top:22px;font:10px/1.8 ui-monospace,monospace;color:var(--muted);
+    letter-spacing:.12em;
+  }
+  .main{min-width:0}
+  .runninghead{
+    display:flex;justify-content:space-between;
+    font:10px/1 ui-monospace,monospace;letter-spacing:.18em;color:var(--muted);
+    border-bottom:1px solid var(--rule);padding-bottom:9px;margin-bottom:24px;
+  }
+  .main h2{
+    font-size:34px;font-weight:600;line-height:1.3;letter-spacing:.01em;
+  }
+  .byline{
+    font:11px/1.6 ui-monospace,monospace;letter-spacing:.1em;color:var(--muted);
+    margin:12px 0 20px;
+  }
+  .byline b{color:var(--accent);font-weight:400}
+  .lede{
+    font-size:16px;line-height:1.95;color:#3a372f;margin-bottom:26px;
+  }
+  .lede::first-letter{
+    font-size:44px;float:left;line-height:.9;padding:4px 8px 0 0;color:var(--accent);
+  }
+  .listing{
+    border:1px solid var(--rule);background:#f3efe6;margin-top:8px;
+  }
+  .listing .cap{
+    display:flex;justify-content:space-between;
+    font:9.5px/1 ui-monospace,monospace;letter-spacing:.16em;color:var(--muted);
+    padding:8px 12px;border-bottom:1px solid var(--rule);
+  }
+  .listing pre{
+    font:12px/1.8 ui-monospace,SFMono-Regular,Menlo,monospace;
+    padding:12px;color:#33302a;white-space:pre-wrap;
+  }
+  .notes p{
+    font-size:12px;line-height:1.9;color:var(--muted);margin-bottom:18px;
+    padding-left:10px;border-left:1px solid var(--accent);
+  }
+  .notes p b{
+    display:block;font:9.5px/1.9 ui-monospace,monospace;
+    letter-spacing:.14em;color:var(--accent);
+  }
+  .folio{
+    position:fixed;bottom:18px;left:0;right:0;text-align:center;
+    font:9.5px ui-monospace,monospace;letter-spacing:.24em;color:var(--muted);
+  }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="topline"><span>JIMMY WANG — FIELD NOTES</span><span>知识分享 · 第 12 期</span></div>
+    <h1>知识分享</h1>
+    <nav class="nav">
+      <span data-no="01"><b>文章</b></span>
+      <span data-no="02">领域</span>
+      <span data-no="03">归档</span>
+      <span data-no="04">作品</span>
+      <span data-no="05">关于</span>
+    </nav>
+    <div class="rule"></div>
+  </header>
+  <div class="body">
+    <aside class="toc">
+      <h2>目录 / CONTENTS</h2>
+      <ol>
+        <li class="on"><span>DevOps 实践</span><b>45</b></li>
+        <li><span>云原生</span><b>19</b></li>
+        <li><span>AI 应用</span><b>23</b></li>
+        <li><span>研究与评测</span><b>37</b></li>
+        <li><span>技巧与工具</span><b>47</b></li>
+      </ol>
+      <div class="issue">本期 · 2026 年 12 月<br>共 107 篇 · 持续更新</div>
+    </aside>
+    <main class="main">
+      <div class="runninghead"><span>第二章 · 云原生</span><span>PAGE 012</span></div>
+      <h2>Caddy 证书自动化：客户端零导入，续期全自动</h2>
+      <div class="byline">2026-11-25 · <b>Jimmy Wang</b> · 阅读约 9 分钟</div>
+      <p class="lede">内网服务证书续期一直是运维的暗礁：客户端不信任、续期失败无人知晓。这篇文章记录用 Caddy 的 on-demand TLS 与 DNS-01 挑战，把证书获取、签发、续期全部自动化的一次完整实践。</p>
+      <div class="listing">
+        <div class="cap"><span>LISTING 01</span><span>CADDYFILE / 节选</span></div>
+        <pre>{
+  on_demand_tls {
+    ask http://127.0.0.1:9180/ask
+  }
+}</pre>
+      </div>
+    </main>
+    <aside class="notes">
+      <h2>边注 / MARGIN</h2>
+      <p><b>注 01</b>编号跟随领域，不随发布时间重置，便于长期引用。</p>
+      <p><b>注 02</b>每篇文章保留修订记录，更新不改变链接。</p>
+      <p><b>注 03</b>代码清单带编号，正文可按编号引用。</p>
+    </aside>
+  </div>
+  <div class="folio">KNOWLEDGE SHARE · LEARNING, THINKING, SHARING · 2026</div>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>施工图 · 知识分享</title>
+<!-- direction sketch: drawing set -->
+<style>
+  :root{
+    --paper:#f1f4f1; --ink:#16222c; --grid:#d8dfda; --line:#a7b2ad;
+    --orange:#c2410c; --muted:#66726e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      repeating-linear-gradient(0deg, transparent 0 23px, var(--grid) 23px 24px),
+      repeating-linear-gradient(90deg, transparent 0 23px, var(--grid) 23px 24px),
+      var(--paper);
+    background-size:24px 24px;
+    color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    padding:18px;
+    overflow:hidden;
+  }
+  .sheet{
+    height:calc(100vh - 36px);
+    border:2px solid var(--ink);
+    background:rgba(241,244,241,.93);
+    display:grid;
+    grid-template-rows:auto 1fr auto;
+    position:relative;
+  }
+  .sheet::before{
+    content:"";position:absolute;inset:7px;border:1px solid var(--line);
+    pointer-events:none;
+  }
+  .titleblock{
+    display:flex;align-items:stretch;border-bottom:1.5px solid var(--ink);
+    position:relative;z-index:1;
+  }
+  .cell{
+    padding:12px 18px;border-right:1px solid var(--line);
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+  }
+  .cell:last-child{border-right:none}
+  .brand b{
+    font-size:26px;letter-spacing:.16em;font-weight:600;
+  }
+  .brand span{
+    font:10px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.22em;color:var(--muted);
+  }
+  .meta{
+    font:10px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.14em;color:var(--muted);
+  }
+  .meta strong{display:block;font-size:12px;color:var(--ink);letter-spacing:.1em}
+  .stamp{
+    margin-left:auto;align-self:center;margin-right:18px;
+    border:1.5px solid var(--orange);color:var(--orange);
+    font:11px/1 ui-monospace,monospace;letter-spacing:.24em;
+    padding:10px 14px;transform:rotate(-2deg);
+  }
+  .body{display:grid;grid-template-columns:210px 1fr 180px;overflow:hidden}
+  .rail{border-right:1px solid var(--line);padding:20px 16px;position:relative;z-index:1}
+  .rail h2,.main h2,.margin h2{
+    font:10px/1 ui-monospace,monospace;letter-spacing:.22em;color:var(--muted);
+    margin-bottom:16px;display:flex;justify-content:space-between;
+  }
+  .legend{list-style:none}
+  .legend li{
+    display:flex;align-items:baseline;gap:10px;padding:9px 0;
+    border-bottom:1px dotted var(--line);font-size:13px;
+  }
+  .legend .no{font:10px ui-monospace,monospace;color:var(--orange);letter-spacing:.08em}
+  .legend .cnt{margin-left:auto;font:10px ui-monospace,monospace;color:var(--muted)}
+  .legend li.on{font-weight:600}
+  .legend li.on::before{
+    content:"";width:4px;height:14px;background:var(--orange);margin-right:-4px;
+  }
+  .main{padding:20px 30px;overflow:hidden;position:relative;z-index:1}
+  .register{list-style:none;margin-top:6px}
+  .register li{
+    display:grid;grid-template-columns:56px 1fr;gap:0 16px;
+    padding:14px 0 13px;border-bottom:1px solid var(--line);position:relative;
+  }
+  .register .no{
+    font:11px/1.4 ui-monospace,monospace;color:var(--orange);letter-spacing:.06em;
+    padding-top:4px;
+  }
+  .register h3{font-size:19px;font-weight:600;letter-spacing:.01em;line-height:1.35}
+  .register p{
+    grid-column:2;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:4px;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .register .meta2{
+    grid-column:2;font:10px/1.6 ui-monospace,monospace;color:var(--muted);
+    letter-spacing:.1em;margin-top:6px;
+  }
+  .register .meta2 em{color:var(--ink);font-style:normal}
+  .margin{border-left:1px solid var(--line);padding:20px 18px;position:relative;z-index:1}
+  .note{
+    font-size:11.5px;line-height:1.8;color:var(--muted);
+    border-left:2px solid var(--orange);padding-left:10px;margin-bottom:22px;
+  }
+  .note b{display:block;font:10px/1.8 ui-monospace,monospace;letter-spacing:.14em;color:var(--orange)}
+  .rev{
+    border-top:1.5px solid var(--ink);display:flex;
+    font:10px/1 ui-monospace,monospace;letter-spacing:.12em;color:var(--muted);
+    position:relative;z-index:1;
+  }
+  .rev div{padding:10px 16px;border-right:1px solid var(--line)}
+  .rev div:last-child{margin-left:auto;border-right:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="titleblock">
+    <div class="cell brand"><b>知识分享</b><span>KNOWLEDGE SHARE / FIELD RECORDS</span></div>
+    <div class="cell meta"><strong>图号</strong>KN-2026-012</div>
+    <div class="cell meta"><strong>修订</strong>REV A</div>
+    <div class="cell meta"><strong>日期</strong>2026-12-15</div>
+    <div class="stamp">IN PROGRESS</div>
+  </div>
+  <div class="body">
+    <aside class="rail">
+      <h2><span>图例</span><span>LEGEND</span></h2>
+      <ul class="legend">
+        <li class="on"><span class="no">01</span>DevOps<span class="cnt">45</span></li>
+        <li><span class="no">02</span>CloudNative<span class="cnt">19</span></li>
+        <li><span class="no">03</span>AI<span class="cnt">23</span></li>
+        <li><span class="no">04</span>研究<span class="cnt">37</span></li>
+        <li><span class="no">05</span>Tips<span class="cnt">34</span></li>
+        <li><span class="no">06</span>Code<span class="cnt">26</span></li>
+      </ul>
+    </aside>
+    <main class="main">
+      <h2><span>图纸目录</span><span>DRAWING REGISTER · 按发布时间</span></h2>
+      <ul class="register">
+        <li>
+          <span class="no">01<br>DEV</span>
+          <h3>Caddy 证书自动化：客户端零导入，续期全自动</h3>
+          <p>用 Caddy 的 on-demand TLS 和 DNS-01 解决内网服务证书续期的完整方案。</p>
+          <span class="meta2"><em>2026-11-25</em> · caddy · tls · dns</span>
+        </li>
+        <li>
+          <span class="no">02<br>AI</span>
+          <h3>开源翻译模型遴选与 FLORES+ 实测</h3>
+          <p>横向评测八个开源翻译模型，用大模型模拟人工评分，给出选型结论。</p>
+          <span class="meta2"><em>2026-11-02</em> · translation · eval</span>
+        </li>
+        <li>
+          <span class="no">03<br>OPS</span>
+          <h3>跨云迁移：从 GitHub Pages 到阿里云 ECS</h3>
+          <p>备案、证书、Caddy 反代与 CI 编排的完整迁移记录。</p>
+          <span class="meta2"><em>2026-10-21</em> · aliyun · caddy · ci</span>
+        </li>
+        <li>
+          <span class="no">04<br>SEC</span>
+          <h3>容器保交付、内核沙箱防暴破、密钥不进沙箱</h3>
+          <p>Agent 安全的三层防御架构，以及 nono 沙箱的集成实践。</p>
+          <span class="meta2"><em>2026-10-09</em> · sandbox · container</span>
+        </li>
+      </ul>
+    </main>
+    <aside class="margin">
+      <h2><span>标注</span><span>NOTES</span></h2>
+      <div class="note"><b>注 01</b>图号规则：领域缩写 + 年份 + 序号，发布时自动分配。</div>
+      <div class="note"><b>注 02</b>修订栏跟随文章更新，不重置编号。</div>
+      <div class="note"><b>注 03</b>标签即图例，不做多级分类。</div>
+    </aside>
+  </div>
+  <div class="rev">
+    <div>REV A</div><div>2026-12-15</div><div>初版发布</div><div>JIMMY WANG</div>
+  </div>
+</div>
+</body>
+</html>

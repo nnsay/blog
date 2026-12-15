@@ -31,5 +31,35 @@ function initDrawer() {
   });
 }
 
+function initScrollspy() {
+  const toc = document.getElementById('toc');
+  if (!toc) return;
+
+  const links = Array.from(toc.querySelectorAll('a[href^="#"]'));
+  const pairs = links
+    .map((link) => {
+      const id = decodeURIComponent(link.getAttribute('href').slice(1));
+      return { link, target: document.getElementById(id) };
+    })
+    .filter((pair) => pair.target);
+
+  if (!pairs.length || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        pairs.forEach((pair) => pair.link.classList.remove('is-active'));
+        const pair = pairs.find((item) => item.target === entry.target);
+        if (pair) pair.link.classList.add('is-active');
+      });
+    },
+    { rootMargin: '0px 0px -70% 0px', threshold: 0 }
+  );
+
+  pairs.forEach((pair) => observer.observe(pair.target));
+}
+
 initThemeToggle();
 initDrawer();
+initScrollspy();

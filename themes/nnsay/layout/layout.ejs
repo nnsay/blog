@@ -24,7 +24,7 @@
     <main id="main" class="app">
       <div class="layout">
         <aside id="contents" class="rail" aria-label="目录">
-          <%- partial('_partial/contents') %>
+          <%- partial('_partial/contents', { showToc: true }) %>
         </aside>
         <div class="content">
           <%- body %>

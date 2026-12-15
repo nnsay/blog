@@ -1,0 +1,45 @@
+<%
+  var all = site.posts.toArray();
+  var index = all.findIndex(function (p) { return p.path === page.path; });
+  var number = index + 1;
+  var total = all.length;
+  var tags = page.tags ? page.tags.toArray() : [];
+  var domain = '';
+  tags.forEach(function (tag) {
+    theme.domains.forEach(function (item) {
+      if (!domain && item.tag === tag.name) domain = item.label;
+    });
+  });
+  if (!domain && tags.length) domain = tags[0].name;
+  var minutes = Math.max(1, Math.ceil(strip_html(page.content).replace(/\s+/g, '').length / 400));
+  var published = date(page.date, 'YYYY-MM-DD');
+  var updated = date(page.updated, 'YYYY-MM-DD');
+%>
+<article class="article">
+  <div class="running-head">
+    <span class="running-domain"><%= domain || '笔记' %></span>
+    <% if (number > 0) { %>
+    <span class="running-index">第 <%= number %> 篇 / 共 <%= total %> 篇</span>
+    <% } %>
+  </div>
+
+  <header class="article-head">
+    <h1 class="article-title"><%= page.title %></h1>
+    <div class="article-byline">
+      <span><%= theme.author.name %></span>
+      <time datetime="<%= date_xml(page.date) %>"><%= published %></time>
+      <span>约 <%= minutes %> 分钟</span>
+    </div>
+  </header>
+
+  <div class="article-body">
+    <%- page.content %>
+  </div>
+
+  <footer class="article-colophon">
+    <span>发布于 <time datetime="<%= date_xml(page.date) %>"><%= published %></time></span>
+    <% if (updated !== published) { %>
+    <span>更新于 <time datetime="<%= date_xml(page.updated) %>"><%= updated %></time></span>
+    <% } %>
+  </footer>
+</article>

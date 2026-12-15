@@ -1,3 +1,11 @@
+<% if (locals.showToc && is_post()) { %>
+<nav class="contents" aria-label="目录">
+  <p class="contents-heading">目录</p>
+  <div id="toc">
+    <%- toc(page.content, { list_number: false }) %>
+  </div>
+</nav>
+<% } else { %>
 <nav class="contents" aria-label="目录">
   <p class="contents-heading">领域</p>
   <ol class="contents-list">
@@ -18,3 +26,4 @@
     <li><a href="<%- url_for('/tags/') %>">全部标签</a></li>
   </ul>
 </nav>
+<% } %>

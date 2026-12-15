@@ -1,4 +1,6 @@
-<button id="search-open" type="button" class="tool" aria-label="<%= __('a11y.search') %>" data-i18n-aria-label="a11y.search" hidden><%- icon('search') %></button>
+<% if (theme.search && theme.search.enable) { %>
+<button id="search-open" type="button" class="tool" aria-label="<%= __('a11y.search') %>" data-i18n-aria-label="a11y.search"><%- icon('search') %></button>
+<% } %>
 <button id="lang-toggle" type="button" class="tool" aria-label="<%= __('a11y.lang') %>" data-i18n-aria-label="a11y.lang">EN</button>
 <button id="theme-toggle" type="button" class="tool" aria-pressed="false" aria-label="<%= __('a11y.theme') %>" data-i18n-aria-label="a11y.theme">
   <span class="icon-moon"><%- icon('moon') %></span>

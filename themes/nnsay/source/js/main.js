@@ -1,5 +1,6 @@
 import { initThemeToggle } from './theme.js';
 import { initLangToggle } from './i18n.js';
+import { initSearch } from './search.js';
 
 function initDrawer() {
   const toggle = document.getElementById('nav-toggle');
@@ -63,5 +64,6 @@ function initScrollspy() {
 
 initThemeToggle();
 initLangToggle();
+initSearch();
 initDrawer();
 initScrollspy();

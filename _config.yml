@@ -98,6 +98,12 @@ feed:
   icon: icon.png
   autodiscovery: true
 
+# https://github.com/wzpan/hexo-generator-search
+search:
+  path: search.xml
+  field: post
+  content: true
+
 # mermaid chart
 mermaid: ## mermaid url https://github.com/knsv/mermaid
   enable: true # default true

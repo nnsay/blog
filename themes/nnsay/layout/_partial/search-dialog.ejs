@@ -1,0 +1,14 @@
+<% if (theme.search && theme.search.enable) { %>
+<dialog id="search-dialog" class="search-dialog" aria-label="<%= __('search.open') %>" data-i18n-aria-label="search.open" data-index="<%- url_for('/' + ((config.search && config.search.path) || 'search.xml')) %>">
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 class="search-title" data-i18n="search.open"><%= __('search.open') %></h2>
+      <button id="search-close" class="search-close" type="button" aria-label="<%= __('a11y.close') %>" data-i18n-aria-label="a11y.close"><span data-i18n="a11y.close"><%= __('a11y.close') %></span></button>
+    </div>
+    <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="<%= __('search.placeholder') %>" data-i18n-placeholder="search.placeholder" aria-label="<%= __('search.open') %>" data-i18n-aria-label="search.open">
+    <p id="search-empty" class="search-status" role="status" aria-live="polite" data-i18n="search.empty" hidden><%= __('search.empty') %></p>
+    <p id="search-error" class="search-status" role="status" aria-live="polite" data-i18n="search.error" hidden><%= __('search.error') %></p>
+    <ol id="search-results" class="search-results"></ol>
+  </div>
+</dialog>
+<% } %>

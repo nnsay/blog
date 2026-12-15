@@ -44,6 +44,11 @@ export function applyLanguage(lang) {
     if (template) el.setAttribute('aria-label', template);
   });
 
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+    const template = dict[el.dataset.i18nPlaceholder];
+    if (template) el.setAttribute('placeholder', template);
+  });
+
   document.documentElement.dataset.i18nReady = '1';
 
   const toggle = document.getElementById('lang-toggle');

@@ -26,3 +26,14 @@
     <a href="<%- theme.footer.icp_url %>" rel="noopener"><%= theme.footer.icp %></a>
   </div>
 </footer>
+<% if (theme.analytics && theme.analytics.baidu) { %>
+<script>
+  var _hmt = _hmt || [];
+  (function () {
+    var hm = document.createElement('script');
+    hm.src = 'https://hm.baidu.com/hm.js?<%= theme.analytics.baidu %>';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(hm, s);
+  })();
+</script>
+<% } %>

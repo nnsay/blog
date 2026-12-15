@@ -45,7 +45,7 @@ search:
   enable: true
 
 analytics:
-  baidu: ''
+  baidu: 1f97030bb3a44256d81e14447104bef8
 
 mermaid:
   enable: true

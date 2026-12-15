@@ -1,0 +1,28 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h2 class="footer-heading">导航</h2>
+      <ol class="footer-list">
+        <% theme.menu.forEach(function (item, i) { %>
+        <li><a href="<%- url_for(item.path) %>"><%= item.label %></a></li>
+        <% }) %>
+      </ol>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading">领域</h2>
+      <ol class="footer-list">
+        <% theme.domains.forEach(function (domain) { %>
+        <li><a href="<%- url_for('/tags/' + domain.tag + '/') %>"><%= domain.label %></a></li>
+        <% }) %>
+      </ol>
+    </div>
+    <div class="footer-col">
+      <h2 class="footer-heading">订阅</h2>
+      <p class="footer-note"><a href="<%- url_for(theme.rss) %>">RSS / Atom</a></p>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>© <%= new Date().getFullYear() %> <%= theme.author.name %></span>
+    <a href="<%- theme.footer.icp_url %>" rel="noopener"><%= theme.footer.icp %></a>
+  </div>
+</footer>

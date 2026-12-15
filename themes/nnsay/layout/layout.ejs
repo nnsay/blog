@@ -1,16 +1,15 @@
 <!doctype html>
 <html lang="<%= config.language || 'zh-CN' %>">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><%= config.title %></title>
-    <%- css('css/style') %>
+    <%- partial('_partial/head') %>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
+    <%- partial('_partial/masthead') %>
     <main id="main" class="app">
       <%- body %>
     </main>
+    <%- partial('_partial/footer') %>
     <script type="module" src="<%- url_for('/js/main.js') %>"></script>
   </body>
 </html>

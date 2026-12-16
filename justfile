@@ -2,8 +2,8 @@
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
 # SSH Host 别名（~/.ssh/config 里的 Host 名）。换机器时可用环境变量覆盖：
-#   BLOG_HOST=新别名 just deploy
-host := env_var_or_default("BLOG_HOST", "iwebsite")
+#   REMOTE_HOST=新别名 just deploy
+host := env_var_or_default("REMOTE_HOST", "iwebsite")
 
 alias d := deploy
 alias s := status

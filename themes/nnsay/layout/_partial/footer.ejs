@@ -29,6 +29,9 @@
   <div class="footer-legal">
     <span>© <%= new Date().getFullYear() %> <%= theme.author.name %></span>
     <a href="<%- theme.footer.icp_url %>" rel="noopener"><%= theme.footer.icp %></a>
+    <% if (theme.footer.police) { %>
+    <a href="<%- theme.footer.police_url %>" rel="noreferrer" target="_blank"><%= theme.footer.police %></a>
+    <% } %>
   </div>
 </footer>
 <% if (theme.analytics && theme.analytics.baidu) { %>

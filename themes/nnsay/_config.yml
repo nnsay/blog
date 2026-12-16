@@ -29,6 +29,8 @@ rss: /atom.xml
 footer:
   icp: 京ICP备2026087387号-1
   icp_url: https://beian.miit.gov.cn/
+  police: 京公网安备11011202102734号
+  police_url: https://beian.mps.gov.cn/#/query/webSearch?code=11011202102734
 
 comments:
   provider: utterances

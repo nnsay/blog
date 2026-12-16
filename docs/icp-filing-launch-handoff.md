@@ -79,7 +79,8 @@ blog.nnsay.cn   A  101.200.216.201   (Cloudflare DNS, 仅DNS灰云)
 - [x] Cloudflare DNS：`nnsay.cn`、`blog.nnsay.cn` 改为灰云 A 记录 → 101.200.216.201
 - [x] 验证：https://blog.nnsay.cn 可访问（200，title=知识分享，页脚备案号可见），根域 301 → blog
 - [x] 上线后 30 日内（数据码有效期至 2027-01-10）在 beian.mps.gov.cn 用数据码完成公安联网备案（2026-12-11 当日已提交申请：主体已绑数据码，网站类型 E4 用户内容类，语种中文简体+英语，域名证书已上传；状态待公安审核）
-- [x] 公安联网备案审核通过（2026-12-16，京公网安备11011202102734号）；页脚展示可选，用户已明确不强制要求——如日后要展示，格式：`<a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011202102734" rel="noreferrer" target="_blank">京公网安备11011202102734号</a>`，挂在页脚 ICP 备案号旁
+- [x] 公安联网备案审核通过（2026-12-16，京公网安备11011202102734号）
+- [ ] 页脚加挂公安备案号（用户确认会挂，稍后进行）——位置：页脚 ICP 备案号旁，格式：`<a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011202102734" rel="noreferrer" target="_blank">京公网安备11011202102734号</a>`；改动文件 `themes/replacement/footer.ejs`，改完 `./deploy.sh` 重新部署
 - [x] 迁移完成后更新本仓库 README 的"托管"描述（GitHub Pages → 阿里云 ECS）
 
 ## 上线实施记录（2026-12-11）

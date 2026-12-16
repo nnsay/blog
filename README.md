@@ -78,10 +78,12 @@ blog/
 - 明暗主题与中英文界面切换，选择存 `localStorage`
 - 本地搜索：首次打开时拉取 `search.xml`，标题 > 标签 > 正文排序
 - **图表**：mermaid 11，按需从 jsDelivr 加载，跟随站点色板
-- **提示块**：GFM `> [!NOTE]` 语法，随正文内联渲染
+- **提示块**：GFM `> [!NOTE]` 语法，随正文内联渲染；带变体图标
+- **表格与代码**：表格占满正文宽并支持换行；代码块标题栏带 COPY 按钮，围栏信息串里语言后跟名称即可命名代码块（` ```bash 名称 `），无名称时只显示语言
+- **标签**：领域（`theme.domains`）与主题标签分组展示，首页列表首个标签视为分类
 - **评论**：utterances（GitHub Issues），需在仓库安装 https://github.com/apps/utterances，主题跟随明暗切换
 - **RSS**：`atom.xml`；**站点地图**：`sitemap.xml`
-- 百度统计：配置 `analytics.baidu` 后注入
+- 百度统计：配置 `analytics.baidu` 后注入，`localhost` / `127.0.0.1` 等本地域名自动跳过
 
 ## 目录约定
 

@@ -1,16 +1,51 @@
+<%
+  var allTags = site.tags.toArray();
+  var domains = (theme.domains || []).map(function (domain) {
+    var tag = site.tags.findOne({ name: domain.tag });
+    return { name: domain.tag, label: domain.label, path: tag ? tag.path : '/tags/' + domain.tag + '/', count: tag ? tag.length : 0 };
+  });
+  var domainNames = domains.map(function (domain) { return domain.name; });
+  var topics = allTags
+    .filter(function (tag) { return domainNames.indexOf(tag.name) === -1; })
+    .sort(function (a, b) { return a.name.localeCompare(b.name); });
+%>
 <div data-page="tags">
   <header class="page-head">
     <h1 class="page-title" data-i18n="tags.title"><%= __('tags.title') %></h1>
-    <span class="page-count"><%= site.tags.length %> <span data-i18n="unit.tags"><%= __('unit.tags') %></span></span>
+    <span class="page-count"><%= allTags.length %> <span data-i18n="unit.tags"><%= __('unit.tags') %></span></span>
   </header>
-  <ul class="tag-index">
-    <% site.tags.sort('name').forEach(function (tag) { %>
-    <li>
-      <a href="<%- url_for(tag.path) %>">
-        <span class="tag-index-name"><%= tag.name %></span>
-        <span class="tag-index-count"><%= tag.length %></span>
-      </a>
-    </li>
-    <% }) %>
-  </ul>
+
+  <section class="tag-section">
+    <div class="tag-section-head">
+      <h2 class="tag-section-title" data-i18n="tags.domains"><%= __('tags.domains') %></h2>
+      <span class="tag-section-count"><%= domains.length %></span>
+    </div>
+    <ul class="tag-domain-grid">
+      <% domains.forEach(function (domain) { %>
+      <li>
+        <a href="<%- url_for(domain.path) %>">
+          <span class="tag-domain-label"><%= domain.label %></span>
+          <span class="tag-domain-count"><%= domain.count %></span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="tag-section">
+    <div class="tag-section-head">
+      <h2 class="tag-section-title" data-i18n="tags.topics"><%= __('tags.topics') %></h2>
+      <span class="tag-section-count"><%= topics.length %></span>
+    </div>
+    <ul class="tag-index">
+      <% topics.forEach(function (tag) { %>
+      <li>
+        <a href="<%- url_for(tag.path) %>">
+          <span class="tag-index-name"><%= tag.name %></span>
+          <span class="tag-index-count"><%= tag.length %></span>
+        </a>
+      </li>
+      <% }) %>
+    </ul>
+  </section>
 </div>

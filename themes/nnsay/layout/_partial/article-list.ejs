@@ -1,7 +1,13 @@
 <% var list = locals.posts || page.posts.toArray();
-   var showExcerpt = locals.showExcerpt !== false; %>
+   var showExcerpt = locals.showExcerpt !== false;
+   var domainTags = {};
+   (theme.domains || []).forEach(function (domain) { domainTags[domain.tag] = domain.label; }); %>
 <ol class="article-list">
-  <% list.forEach(function (post) { %>
+  <% list.forEach(function (post) {
+    var postTags = post.tags ? post.tags.toArray() : [];
+    var lead = postTags.length ? postTags[0] : null;
+    var leadLabel = lead ? (domainTags[lead.name] || lead.name) : '';
+    var topics = postTags.slice(1); %>
   <li class="article-item">
     <div class="article-item-body">
       <h2 class="article-item-title">
@@ -12,9 +18,12 @@
       <% } %>
       <div class="article-item-meta">
         <time datetime="<%= date_xml(post.date) %>"><%= date(post.date, 'YYYY-MM-DD') %></time>
-        <% if (post.tags && post.tags.length) { %>
+        <% if (lead) { %>
+        <a class="article-item-domain" href="<%- url_for(lead.path) %>"><%= leadLabel %></a>
+        <% } %>
+        <% if (topics.length) { %>
         <ul class="article-item-tags">
-          <% post.tags.forEach(function (tag) { %>
+          <% topics.forEach(function (tag) { %>
           <li><a href="<%- url_for(tag.path) %>"><%= tag.name %></a></li>
           <% }) %>
         </ul>

@@ -56,6 +56,8 @@ post:
   toc: Contents
   comments: Comments
   notes: Notes
+  domain: Category
+  tags: Tags
 
 list:
   read_more: Read more
@@ -78,4 +80,7 @@ footer:
   nav: Navigation
   domains: Domains
   subscribe: Subscribe
+  about_site: About
+  site_desc: A field manual for AI, DevOps and cloud-native work.
+  lang_note: Bilingual interface; articles are in Chinese.
   license: License

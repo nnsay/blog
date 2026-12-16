@@ -20,6 +20,11 @@
       <h2 class="footer-heading" data-i18n="footer.subscribe"><%= __('footer.subscribe') %></h2>
       <p class="footer-note"><a href="<%- url_for(theme.rss) %>">RSS / Atom</a></p>
     </div>
+    <div class="footer-col">
+      <h2 class="footer-heading" data-i18n="footer.about_site"><%= __('footer.about_site') %></h2>
+      <p class="footer-desc" data-i18n="footer.site_desc"><%= __('footer.site_desc') %></p>
+      <p class="footer-desc footer-desc-note" data-i18n="footer.lang_note"><%= __('footer.lang_note') %></p>
+    </div>
   </div>
   <div class="footer-legal">
     <span>© <%= new Date().getFullYear() %> <%= theme.author.name %></span>
@@ -28,8 +33,10 @@
 </footer>
 <% if (theme.analytics && theme.analytics.baidu) { %>
 <script>
-  var _hmt = _hmt || [];
   (function () {
+    var host = location.hostname;
+    if (!host || host === 'localhost' || host === '127.0.0.1' || host === '0.0.0.0' || host === '[::1]' || host === '::1' || /\.local$/.test(host)) return;
+    window._hmt = window._hmt || [];
     var hm = document.createElement('script');
     hm.src = 'https://hm.baidu.com/hm.js?<%= theme.analytics.baidu %>';
     var s = document.getElementsByTagName('script')[0];

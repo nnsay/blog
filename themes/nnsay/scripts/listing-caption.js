@@ -1,11 +1,18 @@
 hexo.extend.filter.register('after_post_render', function (data) {
-  let count = 0;
-  data.content = data.content.replace(/<figure class="highlight(?: ([^"]*))?">/g, function (match, lang) {
-    count += 1;
-    const label = (lang || 'code').split(/\s+/)[0].toUpperCase();
-    const caption = '<figcaption class="listing-caption"><span>Listing ' +
-      String(count).padStart(2, '0') + '</span><span>' + label + '</span></figcaption>';
-    return match + caption;
-  });
+  data.content = data.content.replace(
+    /<figure class="highlight(?: ([^"\s]*))?">(<figcaption>[\s\S]*?<\/figcaption>)?/g,
+    function (match, lang, caption) {
+      const label = (lang || 'code').toUpperCase();
+      const meta = '<span class="listing-caption-meta"><span>' + label +
+        '</span><button class="code-copy" type="button" data-code-copy aria-label="Copy code">COPY</button></span>';
+      if (caption) {
+        const name = caption.slice('<figcaption>'.length, -'</figcaption>'.length)
+          .replace(/^<span>([\s\S]*)<\/span>$/, '$1');
+        return match.replace(caption,
+          '<figcaption class="listing-caption"><span class="listing-title">' + name + '</span>' + meta + '</figcaption>');
+      }
+      return match + '<figcaption class="listing-caption">' + meta + '</figcaption>';
+    }
+  );
   return data;
 }, 9);

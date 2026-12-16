@@ -1,6 +1,7 @@
 import { initThemeToggle } from './theme.js';
 import { initLangToggle } from './i18n.js';
 import { initSearch } from './search.js';
+import { initCopyCode } from './copy-code.js';
 
 function initDrawer() {
   const toggle = document.getElementById('nav-toggle');
@@ -85,6 +86,7 @@ function initCommentsTheme() {
 initThemeToggle();
 initLangToggle();
 initSearch();
+initCopyCode();
 initDrawer();
 initScrollspy();
 initCommentsTheme();

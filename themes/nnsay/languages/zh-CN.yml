@@ -46,6 +46,8 @@ archive:
 
 tags:
   title: 标签
+  domains: 领域
+  topics: 主题标签
 
 post:
   reading_time: 约 %s 分钟
@@ -56,6 +58,8 @@ post:
   toc: 目录
   comments: 评论
   notes: 笔记
+  domain: 分类
+  tags: 标签
 
 list:
   read_more: 阅读全文
@@ -78,4 +82,7 @@ footer:
   nav: 导航
   domains: 领域
   subscribe: 订阅
+  about_site: 关于本站
+  site_desc: 关于 AI、DevOps 与云原生的技术手册。
+  lang_note: 界面中英双语，正文以中文为主。
   license: 版权

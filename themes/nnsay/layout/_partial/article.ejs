@@ -3,6 +3,7 @@
   var firstTag = tags.length ? tags[0].name : '';
   var matched = (theme.domains || []).filter(function (item) { return item.tag === firstTag; })[0];
   var domain = matched ? matched.label : firstTag;
+  var topics = tags.slice(1);
   var minutes = Math.max(1, Math.ceil(strip_html(page.content).replace(/\s+/g, '').length / 400));
   var published = date(page.date, 'YYYY-MM-DD');
   var updated = date(page.updated, 'YYYY-MM-DD');
@@ -24,6 +25,25 @@
   <div class="article-body">
     <%- page.content %>
   </div>
+
+  <% if (firstTag) { %>
+  <div class="article-taxonomy">
+    <span class="taxonomy-group">
+      <span class="taxonomy-label" data-i18n="post.domain"><%= __('post.domain') %></span>
+      <a class="taxonomy-domain" href="<%- url_for(tags[0].path) %>"><%= domain %></a>
+    </span>
+    <% if (topics.length) { %>
+    <span class="taxonomy-group">
+      <span class="taxonomy-label" data-i18n="post.tags"><%= __('post.tags') %></span>
+      <span class="taxonomy-tags">
+        <% topics.forEach(function (tag) { %>
+        <a class="taxonomy-tag" href="<%- url_for(tag.path) %>"><%= tag.name %></a>
+        <% }) %>
+      </span>
+    </span>
+    <% } %>
+  </div>
+  <% } %>
 
   <footer class="article-colophon">
     <span><span data-i18n="post.published"><%= __('post.published') %></span> <time datetime="<%= date_xml(page.date) %>"><%= published %></time></span>

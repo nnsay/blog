@@ -29,3 +29,8 @@ status:
 # 跟踪 Caddy 日志（Ctrl-C 退出）
 logs:
     ssh devops 'journalctl -u caddy -f -n 50'
+
+# 同步 Caddyfile 到服务器：校验通过才 reload，坏配置不会推上线
+caddy-sync:
+    scp cicd/Caddyfile devops:/root/.nnsay/caddy/Caddyfile
+    ssh devops 'set -a && . /root/.nnsay/caddy/env && /root/.local/bin/caddy validate --config /root/.nnsay/caddy/Caddyfile && systemctl reload caddy && echo "✔ Caddy 配置已更新"'

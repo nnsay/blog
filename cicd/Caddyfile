@@ -17,3 +17,13 @@ nnsay.cn {
 		dns cloudflare {env.CF_API_TOKEN}
 	}
 }
+
+word-fun.nnsay.cn {
+	root * /root/.nnsay/word-fun/site
+	encode zstd gzip
+	try_files {path} /index.html
+	file_server
+	tls {
+		dns cloudflare {env.CF_API_TOKEN}
+	}
+}

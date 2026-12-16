@@ -9,7 +9,7 @@ related_targets: []
 
 ## Scope & mode
 
-Whole-site theme; Read mode. Primary target: site home `/`; related targets: `layout/post`, `layout/archive`, `layout/tag`, `layout/page`.
+Whole-site theme; Read mode. Primary target: site home `/`; related targets: `layout/post`, `layout/archive`, `layout/tag`, `layout/page`, `layout/about`.
 
 ## Audience, job, constraints
 
@@ -17,17 +17,17 @@ Readers: the author and technical peers (arriving from search or RSS), plus pote
 
 ## Chosen direction
 
-技术手册 (Field Manual): the site reads as a technical manual the author maintains — numbered chapters, running heads, margin notes, listings. It replaces the incumbent time-ordered card feed.
+技术手册 (Field Manual): the site reads as a technical manual the author maintains — domain labels, running heads, listings. It replaces the incumbent time-ordered card feed.
 
 ## Direction contract
 
-THESIS: The site is a field manual for hands-on engineering: numbered chapters, running heads, margin notes, and listings make every article citable and revisable; it refuses the category default of a time-ordered card feed with a tag cloud.
+THESIS: The site is a field manual for hands-on engineering: domain labels, running heads, and listings make every article citable and revisable; it refuses the category default of a time-ordered card feed with a tag cloud.
 
-OWN-WORLD: Paper ground `#faf8f3`, ink `#1d1c19`, one teal accent `#0f6b5c`; Chinese and Latin serif for body and display, sans for UI labels, mono for numbering and listing captions; hairline rules, a double rule under the masthead, hanging numbers, and teal-ruled margin notes.
+OWN-WORLD: Paper ground `#faf8f3`, ink `#1d1c19`, one teal accent `#0f6b5c`; Chinese and Latin serif for body and display, sans for UI labels, mono for domain labels and listing captions; hairline rules, a double rule under the masthead, and inline GFM alerts.
 
-STORY: A reader lands knowing this is an engineer's technical publication; picks a domain chapter from the contents; reads a calm measure with code listings and margin notes as aids; trusts that the work is first-hand.
+STORY: A reader lands knowing this is an engineer's technical publication; picks a domain chapter from the contents; reads a calm measure with code listings and inline alerts as aids; trusts that the work is first-hand.
 
-FIRST VIEWPORT: Masthead with site name and numbered nav (01 文章 / 02 领域 / 03 归档 / 04 作品 / 05 关于) plus the tool cluster (search, 中/EN, light/dark); a double rule; left contents rail with numbered chapters and counts; a 640–680px reading column with running head, title, byline, and lede; right margin notes; folio at the bottom.
+FIRST VIEWPORT: Masthead with a teal vector mark, site name, icon+label nav (文章 / 领域 / 归档 / 作品 / 关于) and the tool cluster (search, 中/EN, light/dark); a double rule; left contents rail with chapter labels and counts; a 640–680px reading column with running head (domain label), title, byline, and lede; equal 200px gutters either side of the reading column; folio at the bottom.
 
 FORM: Technical manual, position 1 of my ordered grounded list; seed: seed:d00f2fbcc33666fe.
 

@@ -20,12 +20,12 @@
     <span class="page-count"><%= posts.length %> <span data-i18n="unit.posts"><%= __('unit.posts') %></span></span>
   </header>
   <% if (isTag || isCategory) { %>
-  <%- partial('_partial/article-list', { posts: posts, start: 0, showExcerpt: false }) %>
+  <%- partial('_partial/article-list', { posts: posts, showExcerpt: false }) %>
   <% } else { %>
   <% groups.forEach(function (group) { %>
   <section class="archive-group">
     <h2 class="archive-year"><%= group.year %></h2>
-    <%- partial('_partial/article-list', { posts: group.posts, start: 0, showExcerpt: false }) %>
+    <%- partial('_partial/article-list', { posts: group.posts, showExcerpt: false }) %>
   </section>
   <% }) %>
   <% } %>

@@ -52,7 +52,11 @@ export function applyLanguage(lang) {
   document.documentElement.dataset.i18nReady = '1';
 
   const toggle = document.getElementById('lang-toggle');
-  if (toggle) toggle.textContent = lang === 'en' ? '中文' : 'EN';
+  if (toggle) {
+    toggle.textContent = lang === 'en' ? '中文' : 'EN';
+    const label = dict[lang === 'en' ? 'a11y.lang_zh' : 'a11y.lang_en'];
+    if (label) toggle.setAttribute('aria-label', label);
+  }
 
   return current;
 }

@@ -1,30 +1,30 @@
 <%
-  var gitalk = theme.comments && theme.comments.provider === 'gitalk' && theme.comments.gitalk;
-  var labels = page.tags ? page.tags.toArray().map(function (tag) { return tag.name; }) : [];
-  var enabled = gitalk && gitalk.client_id && gitalk.repo && page.comments !== false;
+  var settings = theme.comments || {};
+  var utterances = settings.provider === 'utterances' && settings.utterances;
+  var enabled = utterances && utterances.repo && page.comments !== false;
 %>
 <% if (enabled) { %>
 <section class="comments" aria-label="<%= __('post.comments') %>" data-i18n-aria-label="post.comments">
   <h2 class="comments-heading" data-i18n="post.comments"><%= __('post.comments') %></h2>
-  <div id="comments"></div>
-  <script src="<%- url_for('/js/vendor/gitalk.min.js') %>"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      if (typeof Gitalk === 'undefined') return;
-      new Gitalk({
-        clientID: <%- JSON.stringify(gitalk.client_id) %>,
-        clientSecret: <%- JSON.stringify(gitalk.client_secret) %>,
-        repo: <%- JSON.stringify(gitalk.repo) %>,
-        owner: <%- JSON.stringify(gitalk.owner) %>,
-        admin: <%- JSON.stringify(gitalk.admin || []) %>,
-        id: <%- JSON.stringify(md5(page.path.replace(/\/+$/, ''))) %>,
-        perPage: <%- Number(gitalk.per_page) || 10 %>,
-        distractionFreeMode: true,
-        title: <%- JSON.stringify(page.title) %>,
-        body: <%- JSON.stringify(page.permalink) %>,
-        labels: <%- JSON.stringify(labels) %>
-      }).render('comments');
-    });
-  </script>
+  <div id="comments">
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var dark = root.dataset.theme === 'dark' ||
+          (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var script = document.createElement('script');
+        script.src = 'https://utteranc.es/client.js';
+        script.async = true;
+        script.crossOrigin = 'anonymous';
+        script.setAttribute('repo', <%- JSON.stringify(utterances.repo) %>);
+        script.setAttribute('issue-term', <%- JSON.stringify(utterances.issue_term || 'pathname') %>);
+        <% if (utterances.label) { %>
+        script.setAttribute('label', <%- JSON.stringify(utterances.label) %>);
+        <% } %>
+        script.setAttribute('theme', dark ? 'github-dark' : 'github-light');
+        document.getElementById('comments').appendChild(script);
+      })();
+    </script>
+  </div>
 </section>
 <% } %>

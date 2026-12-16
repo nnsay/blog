@@ -68,18 +68,18 @@ blog/
 - **语言**：`themes/nnsay/languages/{zh-CN,en}.yml`；界面文案双语，文章正文不翻译
 - **样式**：`themes/nnsay/source/css/`，`_tokens.less` 是明暗两套色板，`style.less` 汇总导入
 - **脚本**：`themes/nnsay/source/js/`，原生 ES module，`main.js` 是聚合入口
-- **Hexo 扩展**：`themes/nnsay/scripts/`（提示块、搜索数据、gitalk id、md5）
+- **Hexo 扩展**：`themes/nnsay/scripts/`（提示块、搜索数据、列表标题）
 
 改主题后本地跑 `pnpm clean && pnpm start`。文章 HTML 会被 Hexo 缓存在 `db.json`，改 `scripts/` 下的逻辑时必须 clean，否则看到的是旧渲染结果。
 
 ## 功能
 
-- 响应式：1200px 以上三栏（目录 / 正文 / 边注），960px 以下单栏 + 抽屉导航
+- 响应式：1200px 以上左栏 + 680px 正文 + 等宽右留白（左栏为文章目录或领域导航），960px 以下单栏 + 抽屉导航
 - 明暗主题与中英文界面切换，选择存 `localStorage`
 - 本地搜索：首次打开时拉取 `search.xml`，标题 > 标签 > 正文排序
 - **图表**：mermaid 11，按需从 jsDelivr 加载，跟随站点色板
-- **提示块**：GFM `> [!NOTE]` 语法，宽屏渲染为右侧边注
-- **评论**：gitalk（GitHub Issues），资源内置，评论 id 按文章路径 md5
+- **提示块**：GFM `> [!NOTE]` 语法，随正文内联渲染
+- **评论**：utterances（GitHub Issues），需在仓库安装 https://github.com/apps/utterances，主题跟随明暗切换
 - **RSS**：`atom.xml`；**站点地图**：`sitemap.xml`
 - 百度统计：配置 `analytics.baidu` 后注入
 

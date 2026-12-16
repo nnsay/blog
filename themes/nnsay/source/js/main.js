@@ -12,6 +12,7 @@ function initDrawer() {
     document.body.dataset.drawer = open ? 'open' : 'closed';
     toggle.setAttribute('aria-expanded', String(open));
     drawer.setAttribute('aria-hidden', String(!open));
+    drawer.inert = !open;
     if (open) {
       const first = drawer.querySelector('a, button');
       if (first) first.focus();
@@ -62,8 +63,28 @@ function initScrollspy() {
   pairs.forEach((pair) => observer.observe(pair.target));
 }
 
+function initCommentsTheme() {
+  const send = () => {
+    const frame = document.querySelector('.utterances-frame');
+    if (!frame || !frame.contentWindow) return;
+    const root = document.documentElement;
+    const dark = root.dataset.theme === 'dark' ||
+      (!root.dataset.theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    frame.contentWindow.postMessage(
+      { type: 'set-theme', theme: dark ? 'github-dark' : 'github-light' },
+      'https://utteranc.es'
+    );
+  };
+
+  document.addEventListener('nnsay:themechange', send);
+  document.addEventListener('load', (event) => {
+    if (event.target && event.target.classList && event.target.classList.contains('utterances-frame')) send();
+  }, true);
+}
+
 initThemeToggle();
 initLangToggle();
 initSearch();
 initDrawer();
 initScrollspy();
+initCommentsTheme();

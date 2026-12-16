@@ -47,12 +47,30 @@
   font-size: 0.82rem;
 }
 
+.article-body .listing-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.article-body .listing-caption span:first-child {
+  color: var(--accent);
+}
+
 .article-body .highlight table {
   display: table;
   width: 100%;
   max-width: none;
   margin: 0;
   overflow: visible;
+  border: 0;
   border-collapse: collapse;
 }
 
@@ -121,6 +139,9 @@
 }
 
 .article-body .markdown-alert-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin: 0 0 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -128,6 +149,12 @@
   letter-spacing: 0.14em;
   line-height: 1.4;
   text-transform: uppercase;
+}
+
+.article-body .markdown-alert-title svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
 }
 
 .article-body .markdown-alert > :last-child {
@@ -160,24 +187,4 @@
 .article-body .markdown-alert-warning .markdown-alert-title,
 .article-body .markdown-alert-caution .markdown-alert-title {
   color: var(--danger);
-}
-
-@media (min-width: 1200px) {
-  .article-body .markdown-alert-note,
-  .article-body .markdown-alert-tip {
-    float: right;
-    clear: right;
-    width: 200px;
-    margin: 0.4rem -232px 1.2rem 32px;
-    padding: 0.15rem 0 0.15rem 0.85rem;
-    background: transparent;
-    font-size: 0.8rem;
-    line-height: 1.7;
-  }
-
-  .article-body .markdown-alert-note .markdown-alert-title,
-  .article-body .markdown-alert-tip .markdown-alert-title {
-    font-size: 0.62rem;
-    letter-spacing: 0.12em;
-  }
 }

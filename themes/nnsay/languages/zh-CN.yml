@@ -5,6 +5,10 @@ nav:
   projects: 作品
   about: 关于
 
+about:
+  resume: 简历
+  email: 邮件
+
 a11y:
   skip: 跳到正文
   main_nav: 主导航
@@ -12,12 +16,13 @@ a11y:
   open_nav: 打开导航
   close_nav: 关闭导航
   close: 关闭
-  contents: 目录
+  contents: 领域导航
   toc: 目录
   pagination: 分页导航
   post_nav: 文章导航
   search: 搜索
-  lang: 切换界面语言
+  lang_en: 切换到英文 EN
+  lang_zh: 切换到中文
   theme: 切换明暗主题
   rss: RSS 订阅
 
@@ -43,7 +48,6 @@ tags:
   title: 标签
 
 post:
-  index: 第 %s 篇 / 共 %s 篇
   reading_time: 约 %s 分钟
   published: 发布于
   updated: 更新于

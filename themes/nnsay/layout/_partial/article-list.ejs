@@ -1,10 +1,8 @@
 <% var list = locals.posts || page.posts.toArray();
-   var start = typeof locals.start === 'number' ? locals.start : 0;
    var showExcerpt = locals.showExcerpt !== false; %>
 <ol class="article-list">
-  <% list.forEach(function (post, i) { %>
+  <% list.forEach(function (post) { %>
   <li class="article-item">
-    <span class="article-item-num"><%= String(start + i + 1).padStart(2, '0') %></span>
     <div class="article-item-body">
       <h2 class="article-item-title">
         <a href="<%- url_for(post.path) %>"><%= post.title %></a>

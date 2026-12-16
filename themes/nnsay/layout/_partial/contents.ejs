@@ -6,15 +6,15 @@
   </div>
 </nav>
 <% } else { %>
+<% var currentTag = (typeof page !== 'undefined' && typeof page.tag === 'string') ? page.tag : ''; %>
 <nav class="contents" aria-label="<%= __('a11y.contents') %>" data-i18n-aria-label="a11y.contents">
   <p class="contents-heading" data-i18n="contents.domains"><%= __('contents.domains') %></p>
   <ol class="contents-list">
-    <% theme.domains.forEach(function (domain, i) {
+    <% theme.domains.forEach(function (domain) {
       var tag = site.tags.findOne({ name: domain.tag });
       var count = tag ? tag.length : 0; %>
     <li class="contents-item">
-      <a href="<%- url_for('/tags/' + domain.tag + '/') %>">
-        <span class="contents-num"><%= String(i + 1).padStart(2, '0') %></span>
+      <a href="<%- url_for('/tags/' + domain.tag + '/') %>"<% if (currentTag === domain.tag) { %> aria-current="page"<% } %>>
         <span class="contents-label"><%= domain.label %></span>
         <span class="contents-count"><%= count %></span>
       </a>
@@ -22,7 +22,7 @@
     <% }) %>
   </ol>
   <ul class="contents-links">
-    <li><a href="<%- url_for('/archives/') %>" data-i18n="contents.archives"><%= __('contents.archives') %></a></li>
+    <li><a href="<%- url_for('/archives/') %>" data-i18n="contents.archives"<% if (is_archive()) { %> aria-current="page"<% } %>><%= __('contents.archives') %></a></li>
     <li><a href="<%- url_for('/tags/') %>" data-i18n="contents.all_tags"><%= __('contents.all_tags') %></a></li>
   </ul>
 </nav>

@@ -18,7 +18,7 @@ author:
   location: Beijing, China
   avatar: /images/avatar.jpg
 
-favicon: /images/favicon.ico
+favicon: /svg/logo-favicon.svg
 
 links:
   - { icon: github, url: 'https://github.com/nnsay' }
@@ -31,15 +31,10 @@ footer:
   icp_url: https://beian.miit.gov.cn/
 
 comments:
-  provider: gitalk
-  gitalk:
-    client_id: f9b3c7ac0c057c6a0fa2
-    client_secret: 53d6285c56901c86774a7438d5550ef6a25247e4
-    repo: blog
-    owner: nnsay
-    admin:
-      - nnsay
-    per_page: 10
+  provider: utterances
+  utterances:
+    repo: nnsay/blog
+    issue_term: og:title
 
 search:
   enable: true

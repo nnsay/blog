@@ -6,7 +6,7 @@
     <h1 class="page-title" data-i18n="index.title"><%= __('index.title') %></h1>
     <span class="page-count"><%= site.posts.length %> <span data-i18n="unit.posts"><%= __('unit.posts') %></span></span>
   </header>
-  <%- partial('_partial/article-list', { posts: page.posts.toArray(), start: page.base || 0 }) %>
+  <%- partial('_partial/article-list', { posts: page.posts.toArray() }) %>
   <%- partial('_partial/pagination') %>
 </div>
 <% } %>

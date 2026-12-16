@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T21:00:00.000Z",
+  "title": "Design System: 知识分享 (nnsay)",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Warm Paper", "canonical": "#faf8f3", "tonalRamp": ["#211d18", "#3b352c", "#575044", "#746c5e", "#928a7b", "#b0a897", "#cfc7b8", "#efe9df"] },
+      "paper-2": { "role": "neutral", "displayName": "Newsprint", "canonical": "#f3efe6", "tonalRamp": ["#211d18", "#3a352c", "#565045", "#726b5e", "#8f887a", "#ada596", "#cdc5b5", "#eee7dc"] },
+      "ink": { "role": "neutral", "displayName": "Manual Ink", "canonical": "#1d1c19", "tonalRamp": ["#0d0d0c", "#1d1c19", "#34322d", "#4d4a43", "#67635b", "#827e75", "#a09b92", "#c4bfb6"] },
+      "ink-soft": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#3a372f", "tonalRamp": ["#12100d", "#221f19", "#3a372f", "#544f43", "#6f695a", "#8c8574", "#aba392", "#cdc6b7"] },
+      "muted": { "role": "neutral", "displayName": "Faded Ink", "canonical": "#6e685d", "tonalRamp": ["#1b1916", "#2f2b25", "#443f37", "#59534a", "#6e685d", "#8a8377", "#a7a095", "#c6c0b6"] },
+      "accent": { "role": "primary", "displayName": "Manual Teal", "canonical": "#0f6b5c", "tonalRamp": ["#06201c", "#0a3a32", "#0f5348", "#0f6b5c", "#1a8a77", "#3aa895", "#75c7b7", "#b8e3da"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#ded8cb", "tonalRamp": ["#2a261f", "#464037", "#625a4d", "#7f7566", "#9c9282", "#b9b1a1", "#cdc5b6", "#e8e2d6"] },
+      "rule-strong": { "role": "neutral", "displayName": "Heavy Rule", "canonical": "#a89e8c", "tonalRamp": ["#2b261f", "#473f34", "#635948", "#7f7460", "#9b8f79", "#b8ac97", "#d2c9b8", "#ece6da"] },
+      "warn": { "role": "secondary", "displayName": "Brass Warning", "canonical": "#8a5a00", "tonalRamp": ["#241600", "#422900", "#5f3c00", "#7a5100", "#966300", "#b47c1c", "#d3a04b", "#eccb92"] },
+      "danger": { "role": "secondary", "displayName": "Oxide Red", "canonical": "#8f2f24", "tonalRamp": ["#2a0b07", "#47140e", "#651f16", "#7d271d", "#8f2f24", "#b04a3c", "#cd7d6f", "#e6b4a9"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Article title", "purpose": "Post titles only, at 2.35rem." },
+      "title": { "displayName": "Listing title", "purpose": "Article list and card titles at 1.22rem." },
+      "body": { "displayName": "Reading serif", "purpose": "Prose at 1.07rem / 1.9 in a 680px measure." },
+      "label": { "displayName": "UI sans", "purpose": "Navigation, byline, footer, controls." },
+      "mono": { "displayName": "Manual mono", "purpose": "Domain labels, dates, counts, captions, code." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease-standard", "value": "ease", "purpose": "All color and border transitions (0.2–0.3s)." },
+      { "name": "ease-carousel", "value": "ease", "purpose": "Carousel track and media transitions (0.4s)." }
+    ],
+    "breakpoints": [
+      { "name": "full-frame", "value": "1200px" },
+      { "name": "single-column", "value": "960px" },
+      { "name": "compact-list", "value": "599px" },
+      { "name": "compact-about", "value": "480px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nav link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Icon + label navigation item in the masthead; teal on hover.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\"><svg viewBox=\"0 0 24 24\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M4 5h16M4 12h16M4 19h10\"/></svg>文章</a>",
+      "css": ".ds-nav-link { display: inline-flex; gap: 0.42em; align-items: center; color: var(--color-ink-soft, #3a372f); font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif; font-size: 0.9rem; text-decoration: none; transition: color 0.2s ease; } .ds-nav-link:hover { color: var(--color-accent, #0f6b5c); } .ds-nav-link:focus-visible { outline: 2px solid var(--color-accent, #0f6b5c); outline-offset: 3px; }"
+    },
+    {
+      "name": "Contents rail item",
+      "kind": "nav",
+      "refersTo": "contents-item",
+      "description": "Sticky domain index or TOC entry with a right-aligned count; aria-current marks the current page.",
+      "html": "<nav class=\"ds-rail\" aria-label=\"领域\"><p class=\"ds-rail-heading\">领域</p><ol class=\"ds-rail-list\"><li><a href=\"#\" aria-current=\"page\"><span>DevOps</span><span class=\"ds-rail-count\">45</span></a></li><li><a href=\"#\"><span>云原生</span><span class=\"ds-rail-count\">7</span></a></li></ol></nav>",
+      "css": ".ds-rail { width: 200px; font-family: \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif; } .ds-rail-heading { margin: 0 0 0.5rem; color: var(--color-muted, #6e685d); font-family: \"JetBrains Mono\", Menlo, monospace; font-size: 0.7rem; letter-spacing: 0.12em; } .ds-rail-list { margin: 0; padding: 0; list-style: none; } .ds-rail-list a { display: flex; gap: 0.5rem; align-items: baseline; padding: 0.4rem 0; border-bottom: 1px solid transparent; color: var(--color-ink-soft, #3a372f); font-size: 0.88rem; text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease; } .ds-rail-list a:hover { color: var(--color-ink, #1d1c19); border-bottom-color: var(--color-rule, #ded8cb); } .ds-rail-list a[aria-current] { color: var(--color-ink, #1d1c19); } .ds-rail-count { margin-left: auto; color: var(--color-muted, #6e685d); font-family: \"JetBrains Mono\", Menlo, monospace; font-size: 0.7rem; } .ds-rail-list a[aria-current] .ds-rail-count { color: var(--color-accent, #0f6b5c); }"
+    },
+    {
+      "name": "Listing item",
+      "kind": "card",
+      "refersTo": "article-item",
+      "description": "Rule-delimited article entry: serif title, excerpt, mono date and tag chips.",
+      "html": "<article class=\"ds-item\"><h3 class=\"ds-item-title\"><a href=\"#\">内核级沙箱与 Agent 安全：从理论到实践</a></h3><p class=\"ds-item-excerpt\">容器保交付、内核沙箱防暴破、密钥不进沙箱——Agent 安全的三层防御架构与 nono 集成实战</p><p class=\"ds-item-meta\"><time>2026-10-12</time><span class=\"ds-item-tag\">#Linux</span><span class=\"ds-item-tag\">#AI</span></p></article>",
+      "css": ".ds-item { padding: 1.4rem 0 1.3rem; border-bottom: 1px solid var(--color-rule, #ded8cb); } .ds-item-title { margin: 0; font-family: \"Iowan Old Style\", Palatino, Georgia, \"Source Han Serif SC\", \"Noto Serif SC\", serif; font-size: 1.22rem; font-weight: 600; line-height: 1.5; } .ds-item-title a { color: var(--color-ink, #1d1c19); text-decoration: none; transition: color 0.2s ease; } .ds-item-title a:hover { color: var(--color-accent, #0f6b5c); } .ds-item-excerpt { margin: 0.3rem 0 0.5rem; color: var(--color-ink-soft, #3a372f); font-size: 0.95rem; line-height: 1.8; } .ds-item-meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0; color: var(--color-muted, #6e685d); font-size: 0.76rem; } .ds-item-meta time { font-family: \"JetBrains Mono\", Menlo, monospace; letter-spacing: 0.03em; } .ds-item-tag { color: var(--color-muted, #6e685d); font-family: \"JetBrains Mono\", Menlo, monospace; font-size: 0.72rem; }"
+    },
+    {
+      "name": "Tag chip",
+      "kind": "chip",
+      "refersTo": "tag-chip",
+      "description": "Hash-prefixed mono tag used in listing meta and post footers.",
+      "html": "<a class=\"ds-chip\" href=\"#\">#DevOps</a>",
+      "css": ".ds-chip { display: inline-block; color: var(--color-muted, #6e685d); font-family: \"JetBrains Mono\", Menlo, monospace; font-size: 0.72rem; text-decoration: none; transition: color 0.2s ease; } .ds-chip:hover { color: var(--color-accent, #0f6b5c); }"
+    },
+    {
+      "name": "Tool button",
+      "kind": "button",
+      "refersTo": "tool-button",
+      "description": "Masthead icon control: search, 中/EN switch, theme toggle, drawer trigger.",
+      "html": "<button class=\"ds-tool\" type=\"button\" aria-label=\"搜索\"><svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg></button>",
+      "css": ".ds-tool { display: inline-flex; align-items: center; justify-content: center; padding: 0.25rem; border: 0; background: none; color: var(--color-ink-soft, #3a372f); cursor: pointer; transition: color 0.2s ease; } .ds-tool:hover { color: var(--color-accent, #0f6b5c); } .ds-tool:focus-visible { outline: 2px solid var(--color-accent, #0f6b5c); outline-offset: 3px; }"
+    },
+    {
+      "name": "GFM alert",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Inline NOTE/TIP/WARNING block from marked-alert; 2px left rule, mono title.",
+      "html": "<aside class=\"ds-alert ds-alert-warning\"><p class=\"ds-alert-title\">警告</p><p>密钥不进入沙箱；任何执行未知脚本的路径都走内核级隔离。</p></aside>",
+      "css": ".ds-alert { margin: 1.4rem 0; padding: 0.2rem 0 0.2rem 1rem; border-left: 2px solid var(--color-warn, #8a5a00); font-size: 0.98rem; line-height: 1.8; } .ds-alert p { margin: 0.3rem 0; } .ds-alert-title { color: var(--color-warn, #8a5a00); font-family: \"JetBrains Mono\", Menlo, monospace; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "技术手册",
+    "overview": "This site reads as a manual the author maintains by hand. Every article is a chapter with a domain label, a running head and a citation line; every listing is an index, not a feed. The page is flat paper with hairline rules — nothing floats, nothing glows, nothing was designed to be scrolled past. Typography carries the hierarchy: serif for titles and prose, sans for interface labels, mono for the small indexing layer.",
+    "keyCharacteristics": [
+      "Warm paper ground, near-black ink, a single teal accent",
+      "Hairline rules and one double rule under the masthead; no shadows, no rounded cards",
+      "Serif reading column of 680px, symmetric 200px gutters at wide sizes",
+      "Mono small-capitals layer for domains, dates, counts and captions",
+      "Icon + label navigation; TOC rail on posts, domain index on listings",
+      "Square, ghost controls — buttons are bordered rectangles, never pills"
+    ],
+    "rules": [
+      { "name": "The One Accent Rule", "body": "Teal is the only decorative color. It appears on the running domain, links, hover, and the current-page count in the rail — nowhere else.", "section": "colors" },
+      { "name": "The Dark Pair Rule", "body": "Every color token has a dark value in _tokens.less; no component may hardcode a color or a prefers-color-scheme override of its own.", "section": "colors" },
+      { "name": "The Mono-Is-Annotation Rule", "body": "Mono is never used for prose. It marks labels, numbers, dates, captions and code.", "section": "typography" },
+      { "name": "The Running-Head Rule", "body": "A post opens with a mono label row carrying the domain in teal, closed by a hairline. There is no article number anywhere.", "section": "typography" }
+    ],
+    "dos": [
+      "Do express hierarchy with type size, weight and hairline rules before reaching for color.",
+      "Do keep the measure at 680px and the gutters at 200px on wide screens.",
+      "Do use mono for labels, counts, dates, captions and code — and only there.",
+      "Do give every interactive element a visible hover and :focus-visible state in ink/teal.",
+      "Do route every color through _tokens.less so both themes and both languages keep working."
+    ],
+    "donts": [
+      "Don't add shadows, glows, gradients, or translate-on-hover lifts.",
+      "Don't introduce cards or pills; surfaces stay paper with hairline rules.",
+      "Don't float alerts or side notes into the margins — the right gutter stays empty.",
+      "Don't hardcode a color or a prefers-color-scheme override inside a page's inline style.",
+      "Don't bring back numbered chapters or per-domain article indices; the running head carries the domain."
+    ]
+  }
+}

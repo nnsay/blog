@@ -5,6 +5,10 @@ nav:
   projects: Projects
   about: About
 
+about:
+  resume: Resume
+  email: Email
+
 a11y:
   skip: Skip to content
   main_nav: Main navigation
@@ -12,12 +16,13 @@ a11y:
   open_nav: Open navigation
   close_nav: Close navigation
   close: Close
-  contents: Contents
+  contents: Domains navigation
   toc: Contents
   pagination: Pagination
   post_nav: Post navigation
   search: Search
-  lang: Switch language
+  lang_en: Switch to English EN
+  lang_zh: Switch to Chinese 中文
   theme: Toggle color theme
   rss: RSS feed
 
@@ -43,7 +48,6 @@ tags:
   title: Tags
 
 post:
-  index: No. %s of %s
   reading_time: "%s min read"
   published: Published
   updated: Updated

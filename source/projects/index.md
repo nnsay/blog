@@ -18,11 +18,10 @@ comments: false
   border-radius: 4px;
   overflow: hidden;
   background-color: var(--color-bg);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transition: border-color 0.25s ease;
 }
 .project-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-color: var(--rule-strong);
 }
 
 /* 媒体舞台：所有作品共用同一比例，媒体按 contain 居中 */
@@ -55,9 +54,11 @@ comments: false
   margin: 0;
   padding: 9px 14px;
   border-top: 1px solid var(--color-border);
-  font-size: 12.5px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   line-height: 1.6;
-  color: var(--color-secondary);
+  letter-spacing: 0.02em;
+  color: var(--muted);
 }
 
 .projects-grid .project-body {
@@ -114,20 +115,21 @@ comments: false
   top: calc(50% - 18px);
   transform: translateY(-50%);
   z-index: 2;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border: none;
-  border-radius: 50%;
-  background-color: rgba(0, 0, 0, 0.45);
-  color: #fff;
-  font-size: 20px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 0;
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.25s ease;
+  transition: border-color 0.25s ease, color 0.25s ease;
 }
 .projects-grid .carousel-btn:hover {
-  background-color: rgba(0, 0, 0, 0.7);
+  border-color: var(--color-link);
+  color: var(--color-link);
 }
 .projects-grid .carousel-prev { left: 12px; }
 .projects-grid .carousel-next { right: 12px; }
@@ -141,19 +143,19 @@ comments: false
   justify-content: center;
 }
 .projects-grid .carousel-dot {
-  width: 44px;
-  height: 44px;
-  padding: 18px;
+  width: 20px;
+  height: 20px;
+  margin: 0 2px;
+  padding: 6px;
   border: none;
   border-radius: 50%;
   background-color: var(--color-border);
   background-clip: content-box;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease;
 }
 .projects-grid .carousel-dot.active {
   background-color: var(--color-primary);
-  transform: scale(1.35);
 }
 
 /* 键盘焦点可见 */
@@ -162,22 +164,12 @@ comments: false
   outline-offset: 2px;
 }
 
-@media (prefers-color-scheme: dark) {
-  .projects-grid .project-caption,
-  .projects-grid .carousel-caption {
-    color: #a8a8a8;
-  }
-}
-
-@media screen and (max-width: 600px) {
-  /* 竖屏视频在窄屏改用自身比例，避免被舞台压成小图 */
-  .projects-grid .project-stage--portrait {
-    aspect-ratio: auto;
-  }
-  .projects-grid .project-stage--portrait video {
-    width: 100%;
-    max-height: none;
-  }
+/* 竖屏录屏：按视频自身比例收成手机宽度的衬底，避免 4:3 舞台两侧大片留白 */
+.projects-grid .project-stage--portrait {
+  aspect-ratio: 9 / 16;
+  width: min(100%, 300px);
+  margin: 12px auto 0;
+  background-color: transparent;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,7 +31,7 @@ web
 - **标签体系**：刻意收敛，复用现有标签。现有约 25 个，高频为 `DevOps` 45 / `研究` 37 / `Tips` 34 / `Code` 26
 - **本地预览**：`pnpm start` → http://localhost:4000
 - **发布**：push 到 `master` → GitHub Actions 构建 → GitHub Pages
-- **评论**：主题 `comments.gitalk` 配置，基于 GitHub Issues，**仅文章页开启**，about / tags / projects 等页面均关闭
+- **评论**：utterances（GitHub Issues），主题 `comments.utterances` 配置，**仅文章页开启**；需在仓库安装 https://github.com/apps/utterances
 - **页面资产**：非文章页面的图片/视频放 `source/<page>/index/`，按绝对路径引用
 
 ## Capabilities and Constraints

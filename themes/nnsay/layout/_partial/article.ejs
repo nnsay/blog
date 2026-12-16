@@ -1,16 +1,8 @@
 <%
-  var all = site.posts.toArray();
-  var index = all.findIndex(function (p) { return p.path === page.path; });
-  var number = index + 1;
-  var total = all.length;
   var tags = page.tags ? page.tags.toArray() : [];
-  var domain = '';
-  tags.forEach(function (tag) {
-    theme.domains.forEach(function (item) {
-      if (!domain && item.tag === tag.name) domain = item.label;
-    });
-  });
-  if (!domain && tags.length) domain = tags[0].name;
+  var firstTag = tags.length ? tags[0].name : '';
+  var matched = (theme.domains || []).filter(function (item) { return item.tag === firstTag; })[0];
+  var domain = matched ? matched.label : firstTag;
   var minutes = Math.max(1, Math.ceil(strip_html(page.content).replace(/\s+/g, '').length / 400));
   var published = date(page.date, 'YYYY-MM-DD');
   var updated = date(page.updated, 'YYYY-MM-DD');
@@ -18,9 +10,6 @@
 <article class="article">
   <div class="running-head">
     <span class="running-domain"><%= domain || __('post.notes') %></span>
-    <% if (number > 0) { %>
-    <span class="running-index" data-i18n="post.index" data-i18n-args='[<%= number %>, <%= total %>]'><%= __('post.index', number, total) %></span>
-    <% } %>
   </div>
 
   <header class="article-head">

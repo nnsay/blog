@@ -1,0 +1,25 @@
+<div data-page="about">
+  <article class="article about">
+    <% var author = theme.author || {}; var github = (theme.links || []).filter(function (link) { return link.icon === 'github'; })[0]; %>
+    <header class="about-hero">
+      <figure class="about-portrait">
+        <img src="<%- url_for(page.avatar || author.avatar) %>" alt="<%= page.name || author.name %>" width="168" height="168">
+      </figure>
+      <div class="about-lead">
+        <h1 class="about-name"><%= page.name || author.name %></h1>
+        <p class="about-role"><%= page.role || author.role %></p>
+        <% if (page.location || author.location) { %>
+        <p class="about-place"><%= page.location || author.location %></p>
+        <% } %>
+        <ul class="about-links">
+          <% if (github) { %>
+          <li><a href="<%- github.url %>" rel="noopener">GitHub<span class="about-link-arrow" aria-hidden="true"><%- icon('arrow-up-right') %></span></a></li>
+          <% } %>
+          <li><a href="<%- url_for(page.resume || '/about/index/resume.pdf') %>"><span data-i18n="about.resume"><%= __('about.resume') %></span><span class="about-link-arrow" aria-hidden="true"><%- icon('arrow-up-right') %></span></a></li>
+          <li><a href="<%- url_for('/projects/') %>"><span data-i18n="nav.projects"><%= __('nav.projects') %></span><span class="about-link-arrow" aria-hidden="true"><%- icon('arrow-up-right') %></span></a></li>
+        </ul>
+      </div>
+    </header>
+    <div class="article-body about-body"><%- page.content %></div>
+  </article>
+</div>

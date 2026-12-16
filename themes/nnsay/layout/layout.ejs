@@ -7,19 +7,20 @@
     <a class="skip-link" href="#main" data-i18n="a11y.skip"><%= __('a11y.skip') %></a>
     <%- partial('_partial/masthead') %>
     <div class="drawer-backdrop" data-close-drawer></div>
-    <aside id="drawer" class="drawer" aria-hidden="true" aria-label="<%= __('a11y.drawer') %>" data-i18n-aria-label="a11y.drawer">
+    <aside id="drawer" class="drawer" inert aria-hidden="true" aria-label="<%= __('a11y.drawer') %>" data-i18n-aria-label="a11y.drawer">
       <div class="drawer-head">
         <span class="drawer-title" data-i18n="contents.toc"><%= __('contents.toc') %></span>
         <button class="tool" type="button" data-close-drawer aria-label="<%= __('a11y.close_nav') %>" data-i18n-aria-label="a11y.close_nav"><span data-i18n="a11y.close"><%= __('a11y.close') %></span></button>
       </div>
       <nav aria-label="<%= __('a11y.main_nav') %>" data-i18n-aria-label="a11y.main_nav">
         <ol class="drawer-nav">
-          <% theme.menu.forEach(function (item, i) { %>
-          <li><a href="<%- url_for(item.path) %>"><span class="nav-num"><%= String(i + 1).padStart(2, '0') %></span><span class="nav-label" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></span></a></li>
+          <% theme.menu.forEach(function (item) { %>
+          <li><a href="<%- url_for(item.path) %>"><span class="nav-label" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></span></a></li>
           <% }) %>
         </ol>
       </nav>
       <%- partial('_partial/contents') %>
+      <a class="drawer-rss" href="<%- url_for(theme.rss) %>">RSS / Atom</a>
     </aside>
     <main id="main" class="app">
       <div class="layout">
@@ -28,6 +29,7 @@
         </aside>
         <div class="content">
           <%- body %>
+          <div class="folio" aria-hidden="true"><%= config.title %><span class="folio-tagline"> · <%= config.subtitle %></span><span class="folio-year"> · <%= new Date().getFullYear() %></span></div>
         </div>
       </div>
     </main>

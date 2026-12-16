@@ -1,12 +1,13 @@
+<% var navIcons = { home: 'file-text', domains: 'grid', archives: 'archive', projects: 'layers', about: 'user' }; %>
 <header class="masthead">
   <div class="masthead-inner">
-    <a class="site-title" href="<%- url_for('/') %>"><%= config.title %></a>
+    <a class="site-title" href="<%- url_for('/') %>"><span class="site-logo"><%- icon('logo-mark') %></span><span class="site-name"><%= config.title %></span></a>
     <nav class="nav" aria-label="<%= __('a11y.main_nav') %>" data-i18n-aria-label="a11y.main_nav">
       <ol class="nav-list">
-        <% theme.menu.forEach(function (item, i) { %>
+        <% theme.menu.forEach(function (item) { %>
         <li>
           <a href="<%- url_for(item.path) %>">
-            <span class="nav-num"><%= String(i + 1).padStart(2, '0') %></span><span class="nav-label" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></span>
+            <span class="nav-icon"><%- icon(navIcons[item.key]) %></span><span class="nav-label" data-i18n="nav.<%= item.key %>"><%= __('nav.' + item.key) %></span>
           </a>
         </li>
         <% }) %>

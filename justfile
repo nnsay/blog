@@ -30,7 +30,7 @@ status:
 logs:
     ssh devops 'journalctl -u caddy -f -n 50'
 
-# 同步 Caddyfile 到服务器：校验通过才 reload，坏配置不会推上线
+# 同步 Caddyfile 到服务器：先校验临时副本，通过才落盘并 reload（坏配置不落盘，重启也安全）
 caddy-sync:
-    scp cicd/Caddyfile devops:/root/.nnsay/caddy/Caddyfile
-    ssh devops 'set -a && . /root/.nnsay/caddy/env && /root/.local/bin/caddy validate --config /root/.nnsay/caddy/Caddyfile && systemctl reload caddy && echo "✔ Caddy 配置已更新"'
+    scp cicd/Caddyfile devops:/root/.nnsay/caddy/Caddyfile.new
+    ssh devops 'set -a && . /root/.nnsay/caddy/env && /root/.local/bin/caddy validate --config /root/.nnsay/caddy/Caddyfile.new && mv /root/.nnsay/caddy/Caddyfile.new /root/.nnsay/caddy/Caddyfile && systemctl reload caddy && echo "✔ Caddy 配置已更新"'

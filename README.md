@@ -24,7 +24,7 @@
 pnpm exec hexo new "english-kebab-slug"
 ```
 
-`pnpm deploy` 是遗留脚本（`hexo-deployer-git` 推 `gh-pages` 分支），**当前线上不走这条路**，仓库也不存在 `gh-pages` 分支。
+旧部署方式（`hexo-deployer-git` 推 `gh-pages` 分支）已移除：`deploy` 脚本、依赖与 `_config.yml` 的 `deploy:` 块均已清理。
 
 ## 部署
 

@@ -85,6 +85,13 @@ Book 1      Tools 1
 - **模板** → `themes/nnsay/layout/`；**样式** → `themes/nnsay/source/css/`；**前端脚本** → `themes/nnsay/source/js/`
 - **Hexo 扩展脚本** → `themes/nnsay/scripts/`，新增或修改后需 `pnpm clean` 并重启 `hexo server`
 
+## 部署
+
+两条路径，职责不同，都不要改：
+
+- **生产（blog.nnsay.cn）**：阿里云 ECS + Caddy，只能本地手动执行 `just deploy`（build → rsync 到 `/root/.nnsay/blog/site/` → 健康检查）。ECS 只信任本机的 SSH 公钥，CI 上没有密钥，**不要**尝试把部署自动化进流水线
+- **GitHub Pages**：`.github/workflows/deploy.yaml` 仍是旧路径，push 到 `master` 会自动构建并发布到 Pages。**不要修改该流水线**，只需保证它跑成功（即本地构建配置不能破坏 `pnpm run build`，例如依赖、脚本、模板报错都会让它变红）
+
 ## 提交
 
-`public/`、`node_modules/`、`db.json` 已在 `.gitignore` 中，不要提交。发版只需 push 到 `master`，GitHub Actions 自动构建发布。
+`public/`、`node_modules/`、`db.json` 已在 `.gitignore` 中，不要提交。

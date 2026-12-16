@@ -20,9 +20,6 @@ importers:
       hexo:
         specifier: ^8.1.2
         version: 8.1.2(chokidar@3.6.0)
-      hexo-deployer-git:
-        specifier: ^4.0.0
-        version: 4.0.0(chokidar@3.6.0)
       hexo-filter-mermaid-diagrams:
         specifier: ^1.0.5
         version: 1.0.5
@@ -453,10 +450,6 @@ packages:
     engines: {node: '>=14'}
     hasBin: true
 
-  hexo-deployer-git@4.0.0:
-    resolution: {integrity: sha512-28t1Q+4taB/UaBAP52W3mD/wcCwa2y2zBieUfBJFBZudbmVgiKJB5YedYILeyI5QByaUKAOwoupmdTbocdQ+CQ==}
-    engines: {node: '>=14'}
-
   hexo-filter-mermaid-diagrams@1.0.5:
     resolution: {integrity: sha512-/IkIMKn4V7PBAzMJGNDPSoBFlv1JGvIELXm5AWkR8N5N44kDTNJLtabb4h095UhZQIXOrF9zA1WYhi6wrWLW5Q==}
 
@@ -674,10 +667,6 @@ packages:
 
   lru-cache@10.4.3:
     resolution: {integrity: sha512-JNAzZcXrCt42VGLuYz0zfAzDfAvJWW6AfYlDBQyDV5DClI2m5sAmK+OIO7s59XfsRsWHp02jAJrRadPRGTt6SQ==}
-
-  luxon@3.7.2:
-    resolution: {integrity: sha512-vtEhXh/gNjI9Yg1u4jX/0YVPMvxzHuGgCm6tC5kZyb08yjGWGnqAjGJvcXbqQR2P3MyMEFnRbpcdFS6PBcLqew==}
-    engines: {node: '>=12'}
 
   make-dir@5.1.0:
     resolution: {integrity: sha512-IfpFq6UM39dUNiphpA6uDezNx/AvWyhwfICWPR3t1VspkgkMZrL+Rk1RbN1bx+aeNYwOrqGJgEgV3yotk+ZUVw==}
@@ -1464,17 +1453,6 @@ snapshots:
       resolve: 1.22.13
       tildify: 2.0.0
 
-  hexo-deployer-git@4.0.0(chokidar@3.6.0):
-    dependencies:
-      bluebird: 3.7.2
-      hexo-fs: 5.0.1
-      hexo-util: 2.7.0
-      luxon: 3.7.2
-      nunjucks: 3.2.4(chokidar@3.6.0)
-      picocolors: 1.1.1
-    transitivePeerDependencies:
-      - chokidar
-
   hexo-filter-mermaid-diagrams@1.0.5:
     dependencies:
       deep-assign: 2.0.0
@@ -1798,8 +1776,6 @@ snapshots:
       tslib: 2.8.1
 
   lru-cache@10.4.3: {}
-
-  luxon@3.7.2: {}
 
   make-dir@5.1.0:
     optional: true

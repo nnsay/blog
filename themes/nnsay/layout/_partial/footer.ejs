@@ -30,7 +30,7 @@
     <span>© <%= new Date().getFullYear() %> <%= theme.author.name %></span>
     <a href="<%- theme.footer.icp_url %>" rel="noopener"><%= theme.footer.icp %></a>
     <% if (theme.footer.police) { %>
-    <a href="<%- theme.footer.police_url %>" rel="noreferrer" target="_blank"><%= theme.footer.police %></a>
+    <a href="<%- theme.footer.police_url %>" rel="noreferrer" target="_blank"><img src="<%- url_for('/images/beian.png') %>" alt="公安联网备案徽章" class="footer-badge"><%= theme.footer.police %></a>
     <% } %>
   </div>
 </footer>

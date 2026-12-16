@@ -22,6 +22,14 @@ deploy:
 build:
     pnpm run build
 
+# 本地预览服务（http://localhost:4000）；改 themes/nnsay/scripts/ 后先 just clean 再重启
+serve:
+    pnpm exec hexo server
+
+# 清理 Hexo 构建缓存（db.json 与 public/）
+clean:
+    pnpm run clean
+
 # 同步产物到服务器，可传 rsync 选项，如 --dry-run 预览变更
 sync mode="":
     rsync -az --delete {{mode}} public/ {{host}}:/root/.nnsay/blog/site/
